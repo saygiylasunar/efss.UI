@@ -15,8 +15,8 @@ Referanslar: Fallout Shelter, Graveyard Keeper, Dave the Diver, Teamfight Tactic
 | PvP, otorite, eşleştirme, kopma | network |
 | Ticaret ve kaynak ekonomisi | market, resource, balance |
 
-Şablonlar başlangıç düğümleri sağlar; bağlantı ve parametreler tasarımcı tarafından doldurulmalıdır. null değer bilinmeyen/kararlaştırılmamış tasarım kararıdır. Oyun türlerinin tüm ayrıntıları modellenmiş veya uygulanmış değildir. Oyun motoru, network runtime, simülasyon, sprite veya varlık ikilileri eklenmez. Dosya referansları kullanılabilir; tek JSON bütün semantik tasarımı taşır.
+Şablonlar başlangıç düğümleri ve örnek akış/geri besleme ilişkileri sağlar. Bunlar taslak tasarım önerileridir; bağlantılar ve parametreler özgün oyun gereksinimine göre düzenlenmelidir. null değer bilinmeyen/kararlaştırılmamış tasarım kararıdır. Oyun türlerinin tüm ayrıntıları modellenmiş veya uygulanmış değildir. Oyun motoru, network runtime, simülasyon, sprite veya varlık ikilileri eklenmez. Dosya referansları kullanılabilir; tek JSON bütün semantik tasarımı taşır.
 
 TFT/Bullet Echo türlerinde çok oyunculu kurallar, sunucu otoritesi, durum senkronizasyonu, eşleştirme, bağlantı kopması ve güvenlik için uygulama sözleşmesi tanımlanır; EFSS bunları çalıştırmaz.
 
-Kabul: her tür şablonu v2 JSON olarak doğrulanır, açılır ve tüm alt grafiklerle export edilir. Gerçek oyun üretim yeterliliği için bir özgün dikey dilim tasarlanıp kodlanarak test edilmelidir.
+Kabul: her tür şablonu v2 JSON olarak doğrulanır, açılır ve tüm alt grafiklerle export edilebilir. Gerçek oyun üretim yeterliliği için bir özgün dikey dilim tasarlanıp kodlanarak test edilmelidir.

@@ -1,0 +1,437 @@
+{
+  "format": "efss.game-design",
+  "version": 2,
+  "project": {
+    "title": "Keşif ve işletme",
+    "description": "Dave the Diver türünden esinlenen özgün, taslak mekanik şablonu; referans oyunun birebir GDD dosyası değildir.",
+    "vision": "",
+    "genre": "",
+    "audience": "",
+    "pillars": [],
+    "constraints": [],
+    "revisionNotes": []
+  },
+  "rootGraph": "root",
+  "graphs": [
+    {
+      "id": "root",
+      "title": "Ana grafik",
+      "description": "",
+      "parent": null,
+      "nodes": [
+        {
+          "id": "day",
+          "type": "timing",
+          "title": "Gün döngüsü",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "clock": null,
+            "unit": null,
+            "duration": null,
+            "interval": null,
+            "cooldown": null,
+            "offlinePolicy": null,
+            "concurrency": null
+          },
+          "inputs": [
+            {
+              "id": "in-8",
+              "label": "Gün sonu",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-0",
+              "label": "Keşif evresi",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "out-7",
+              "label": "İşletme evresi",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "explore",
+          "type": "spatial",
+          "title": "Keşif alanı",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "coordinateSystem": null,
+            "dimensions": null,
+            "cellSize": null,
+            "adjacency": null,
+            "placementRules": [],
+            "navigation": null,
+            "visibility": null
+          },
+          "inputs": [
+            {
+              "id": "in-0",
+              "label": "Keşif evresi",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-6",
+              "label": "Yeni keşif kapasitesi",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-1",
+              "label": "Karşılaşma",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "catch",
+          "type": "mechanic",
+          "title": "Toplama",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {},
+          "inputs": [
+            {
+              "id": "in-1",
+              "label": "Karşılaşma",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-2",
+              "label": "Toplanan içerik",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "stock",
+          "type": "inventory",
+          "title": "Stok",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "slots": null,
+            "capacity": null,
+            "weightLimit": null,
+            "stacking": null,
+            "transferRules": [],
+            "lossPolicy": null
+          },
+          "inputs": [
+            {
+              "id": "in-2",
+              "label": "Toplanan içerik",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-3",
+              "label": "Malzemeler",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "cook",
+          "type": "recipe",
+          "title": "Hazırlama",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "inputs": [],
+            "outputs": [],
+            "duration": null,
+            "station": null,
+            "requirements": [],
+            "failurePolicy": null
+          },
+          "inputs": [
+            {
+              "id": "in-3",
+              "label": "Malzemeler",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-4",
+              "label": "Ürün",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "type": "market",
+          "title": "Satış",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "currency": null,
+            "stock": [],
+            "pricing": null,
+            "refresh": null,
+            "purchaseRules": [],
+            "saleRules": []
+          },
+          "inputs": [
+            {
+              "id": "in-4",
+              "label": "Ürün",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "in-7",
+              "label": "İşletme evresi",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-5",
+              "label": "Gelir",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "out-8",
+              "label": "Gün sonu",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "upgrade",
+          "type": "progression",
+          "title": "İşletme geliştirme",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "curve": null,
+            "thresholds": []
+          },
+          "inputs": [
+            {
+              "id": "in-5",
+              "label": "Gelir",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-6",
+              "label": "Yeni keşif kapasitesi",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "kind": "flow",
+          "from": {
+            "node": "day",
+            "port": "out-0"
+          },
+          "to": {
+            "node": "explore",
+            "port": "in-0"
+          },
+          "label": "Keşif evresi"
+        },
+        {
+          "id": "e1",
+          "kind": "flow",
+          "from": {
+            "node": "explore",
+            "port": "out-1"
+          },
+          "to": {
+            "node": "catch",
+            "port": "in-1"
+          },
+          "label": "Karşılaşma"
+        },
+        {
+          "id": "e2",
+          "kind": "data",
+          "from": {
+            "node": "catch",
+            "port": "out-2"
+          },
+          "to": {
+            "node": "stock",
+            "port": "in-2"
+          },
+          "label": "Toplanan içerik"
+        },
+        {
+          "id": "e3",
+          "kind": "data",
+          "from": {
+            "node": "stock",
+            "port": "out-3"
+          },
+          "to": {
+            "node": "cook",
+            "port": "in-3"
+          },
+          "label": "Malzemeler"
+        },
+        {
+          "id": "e4",
+          "kind": "data",
+          "from": {
+            "node": "cook",
+            "port": "out-4"
+          },
+          "to": {
+            "node": "sell",
+            "port": "in-4"
+          },
+          "label": "Ürün"
+        },
+        {
+          "id": "e5",
+          "kind": "data",
+          "from": {
+            "node": "sell",
+            "port": "out-5"
+          },
+          "to": {
+            "node": "upgrade",
+            "port": "in-5"
+          },
+          "label": "Gelir"
+        },
+        {
+          "id": "e6",
+          "kind": "feedback",
+          "from": {
+            "node": "upgrade",
+            "port": "out-6"
+          },
+          "to": {
+            "node": "explore",
+            "port": "in-6"
+          },
+          "label": "Yeni keşif kapasitesi"
+        },
+        {
+          "id": "e7",
+          "kind": "flow",
+          "from": {
+            "node": "day",
+            "port": "out-7"
+          },
+          "to": {
+            "node": "sell",
+            "port": "in-7"
+          },
+          "label": "İşletme evresi"
+        },
+        {
+          "id": "e8",
+          "kind": "feedback",
+          "from": {
+            "node": "sell",
+            "port": "out-8"
+          },
+          "to": {
+            "node": "day",
+            "port": "in-8"
+          },
+          "label": "Gün sonu"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "day": {
+            "x": 50,
+            "y": 60
+          },
+          "explore": {
+            "x": 330,
+            "y": 60
+          },
+          "catch": {
+            "x": 610,
+            "y": 60
+          },
+          "stock": {
+            "x": 890,
+            "y": 60
+          },
+          "cook": {
+            "x": 50,
+            "y": 280
+          },
+          "sell": {
+            "x": 330,
+            "y": 280
+          },
+          "upgrade": {
+            "x": 610,
+            "y": 280
+          }
+        }
+      }
+    }
+  ],
+  "crossEdges": []
+}

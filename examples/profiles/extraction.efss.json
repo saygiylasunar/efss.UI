@@ -1,0 +1,491 @@
+{
+  "format": "efss.game-design",
+  "version": 2,
+  "project": {
+    "title": "Ganimet ve tahliye",
+    "description": "Escape from Duckov türünden esinlenen özgün, taslak mekanik şablonu; referans oyunun birebir GDD dosyası değildir.",
+    "vision": "",
+    "genre": "",
+    "audience": "",
+    "pillars": [],
+    "constraints": [],
+    "revisionNotes": []
+  },
+  "rootGraph": "root",
+  "graphs": [
+    {
+      "id": "root",
+      "title": "Ana grafik",
+      "description": "",
+      "parent": null,
+      "nodes": [
+        {
+          "id": "prepare",
+          "type": "inventory",
+          "title": "Teçhizat hazırlığı",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "slots": null,
+            "capacity": null,
+            "weightLimit": null,
+            "stacking": null,
+            "transferRules": [],
+            "lossPolicy": null
+          },
+          "inputs": [
+            {
+              "id": "in-7",
+              "label": "Başarısızlık / kayıp",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-9",
+              "label": "Geliştirilmiş teçhizat",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-0",
+              "label": "Sefer başlat",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "raid",
+          "type": "match",
+          "title": "Sefer",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "mode": null,
+            "phases": [],
+            "participants": null,
+            "winCondition": null,
+            "lossCondition": null,
+            "settlement": null
+          },
+          "inputs": [
+            {
+              "id": "in-0",
+              "label": "Sefer başlat",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-1",
+              "label": "Keşif",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "type": "spatial",
+          "title": "Keşif haritası",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "coordinateSystem": null,
+            "dimensions": null,
+            "cellSize": null,
+            "adjacency": null,
+            "placementRules": [],
+            "navigation": null,
+            "visibility": null
+          },
+          "inputs": [
+            {
+              "id": "in-1",
+              "label": "Keşif",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-2",
+              "label": "Konum ve algı",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "out-3",
+              "label": "Ganimet ara",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "enemy",
+          "type": "agentBehavior",
+          "title": "Düşman davranışı",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "perception": null,
+            "priorities": [],
+            "movement": null,
+            "selection": null,
+            "fallback": null
+          },
+          "inputs": [
+            {
+              "id": "in-2",
+              "label": "Konum ve algı",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-4",
+              "label": "Çatışma riski",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "loot",
+          "type": "loot",
+          "title": "Ganimet",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "entries": [],
+            "selection": null,
+            "rollCount": null,
+            "seedPolicy": null,
+            "guarantees": []
+          },
+          "inputs": [
+            {
+              "id": "in-3",
+              "label": "Ganimet ara",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-5",
+              "label": "Taşınan ganimet",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "extract",
+          "type": "condition",
+          "title": "Tahliye / kayıp",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "predicate": null
+          },
+          "inputs": [
+            {
+              "id": "in-4",
+              "label": "Çatışma riski",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "in-5",
+              "label": "Taşınan ganimet",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-6",
+              "label": "Başarılı tahliye",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "out-7",
+              "label": "Başarısızlık / kayıp",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "base",
+          "type": "recipe",
+          "title": "Üs üretimi",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "inputs": [],
+            "outputs": [],
+            "duration": null,
+            "station": null,
+            "requirements": [],
+            "failurePolicy": null
+          },
+          "inputs": [
+            {
+              "id": "in-8",
+              "label": "Kalıcı kaynak",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-9",
+              "label": "Geliştirilmiş teçhizat",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "type": "persistence",
+          "title": "Kalıcı depo",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "scope": null,
+            "savedFields": [],
+            "checkpoint": null,
+            "resetPolicy": null,
+            "migration": null
+          },
+          "inputs": [
+            {
+              "id": "in-6",
+              "label": "Başarılı tahliye",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-8",
+              "label": "Kalıcı kaynak",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "kind": "flow",
+          "from": {
+            "node": "prepare",
+            "port": "out-0"
+          },
+          "to": {
+            "node": "raid",
+            "port": "in-0"
+          },
+          "label": "Sefer başlat"
+        },
+        {
+          "id": "e1",
+          "kind": "flow",
+          "from": {
+            "node": "raid",
+            "port": "out-1"
+          },
+          "to": {
+            "node": "map",
+            "port": "in-1"
+          },
+          "label": "Keşif"
+        },
+        {
+          "id": "e2",
+          "kind": "influence",
+          "from": {
+            "node": "map",
+            "port": "out-2"
+          },
+          "to": {
+            "node": "enemy",
+            "port": "in-2"
+          },
+          "label": "Konum ve algı"
+        },
+        {
+          "id": "e3",
+          "kind": "flow",
+          "from": {
+            "node": "map",
+            "port": "out-3"
+          },
+          "to": {
+            "node": "loot",
+            "port": "in-3"
+          },
+          "label": "Ganimet ara"
+        },
+        {
+          "id": "e4",
+          "kind": "influence",
+          "from": {
+            "node": "enemy",
+            "port": "out-4"
+          },
+          "to": {
+            "node": "extract",
+            "port": "in-4"
+          },
+          "label": "Çatışma riski"
+        },
+        {
+          "id": "e5",
+          "kind": "data",
+          "from": {
+            "node": "loot",
+            "port": "out-5"
+          },
+          "to": {
+            "node": "extract",
+            "port": "in-5"
+          },
+          "label": "Taşınan ganimet"
+        },
+        {
+          "id": "e6",
+          "kind": "flow",
+          "from": {
+            "node": "extract",
+            "port": "out-6"
+          },
+          "to": {
+            "node": "save",
+            "port": "in-6"
+          },
+          "label": "Başarılı tahliye"
+        },
+        {
+          "id": "e7",
+          "kind": "flow",
+          "from": {
+            "node": "extract",
+            "port": "out-7"
+          },
+          "to": {
+            "node": "prepare",
+            "port": "in-7"
+          },
+          "label": "Başarısızlık / kayıp"
+        },
+        {
+          "id": "e8",
+          "kind": "data",
+          "from": {
+            "node": "save",
+            "port": "out-8"
+          },
+          "to": {
+            "node": "base",
+            "port": "in-8"
+          },
+          "label": "Kalıcı kaynak"
+        },
+        {
+          "id": "e9",
+          "kind": "feedback",
+          "from": {
+            "node": "base",
+            "port": "out-9"
+          },
+          "to": {
+            "node": "prepare",
+            "port": "in-9"
+          },
+          "label": "Geliştirilmiş teçhizat"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "prepare": {
+            "x": 50,
+            "y": 60
+          },
+          "raid": {
+            "x": 330,
+            "y": 60
+          },
+          "map": {
+            "x": 610,
+            "y": 60
+          },
+          "enemy": {
+            "x": 890,
+            "y": 60
+          },
+          "loot": {
+            "x": 50,
+            "y": 280
+          },
+          "extract": {
+            "x": 330,
+            "y": 280
+          },
+          "base": {
+            "x": 610,
+            "y": 280
+          },
+          "save": {
+            "x": 890,
+            "y": 280
+          }
+        }
+      }
+    }
+  ],
+  "crossEdges": []
+}

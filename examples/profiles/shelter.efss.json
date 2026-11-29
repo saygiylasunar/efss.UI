@@ -1,0 +1,410 @@
+{
+  "format": "efss.game-design",
+  "version": 2,
+  "project": {
+    "title": "Üs ve koloni yönetimi",
+    "description": "Fallout Shelter türünden esinlenen özgün, taslak mekanik şablonu; referans oyunun birebir GDD dosyası değildir.",
+    "vision": "",
+    "genre": "",
+    "audience": "",
+    "pillars": [],
+    "constraints": [],
+    "revisionNotes": []
+  },
+  "rootGraph": "root",
+  "graphs": [
+    {
+      "id": "root",
+      "title": "Ana grafik",
+      "description": "",
+      "parent": null,
+      "nodes": [
+        {
+          "id": "rooms",
+          "type": "spatial",
+          "title": "Oda yerleşimi",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "coordinateSystem": null,
+            "dimensions": null,
+            "cellSize": null,
+            "adjacency": null,
+            "placementRules": [],
+            "navigation": null,
+            "visibility": null
+          },
+          "inputs": [
+            {
+              "id": "in-5",
+              "label": "Yeni oda kapasitesi",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "in-7",
+              "label": "Yer değiştir",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-0",
+              "label": "Yerleşim kapasitesi",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "workers",
+          "type": "entity",
+          "title": "Personel",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "category": null,
+            "attributes": {},
+            "tags": [],
+            "inherits": null,
+            "components": [],
+            "spawnRules": []
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-1",
+              "label": "Personel özellikleri",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "assign",
+          "type": "decision",
+          "title": "İş dağıtımı",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "actor": null,
+            "alternatives": [],
+            "information": [],
+            "utility": null
+          },
+          "inputs": [
+            {
+              "id": "in-0",
+              "label": "Yerleşim kapasitesi",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "in-1",
+              "label": "Personel özellikleri",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-2",
+              "label": "İş ataması",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "out-7",
+              "label": "Yer değiştir",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "produce",
+          "type": "recipe",
+          "title": "Kaynak üretimi",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "inputs": [],
+            "outputs": [],
+            "duration": null,
+            "station": null,
+            "requirements": [],
+            "failurePolicy": null
+          },
+          "inputs": [
+            {
+              "id": "in-2",
+              "label": "İş ataması",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-3",
+              "label": "Üretilen kaynak",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "stock",
+          "type": "resource",
+          "title": "Kaynak stoku",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "unit": null,
+            "initial": null,
+            "min": null,
+            "max": null,
+            "sources": [],
+            "sinks": []
+          },
+          "inputs": [
+            {
+              "id": "in-3",
+              "label": "Üretilen kaynak",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "in-6",
+              "label": "Tüketim ve kayıp",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-4",
+              "label": "Geliştirme maliyeti",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "incident",
+          "type": "event",
+          "title": "Olay",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "outcomes": [],
+            "probabilityModel": null
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-6",
+              "label": "Tüketim ve kayıp",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "upgrade",
+          "type": "progression",
+          "title": "Üs gelişimi",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "curve": null,
+            "thresholds": []
+          },
+          "inputs": [
+            {
+              "id": "in-4",
+              "label": "Geliştirme maliyeti",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-5",
+              "label": "Yeni oda kapasitesi",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "kind": "influence",
+          "from": {
+            "node": "rooms",
+            "port": "out-0"
+          },
+          "to": {
+            "node": "assign",
+            "port": "in-0"
+          },
+          "label": "Yerleşim kapasitesi"
+        },
+        {
+          "id": "e1",
+          "kind": "data",
+          "from": {
+            "node": "workers",
+            "port": "out-1"
+          },
+          "to": {
+            "node": "assign",
+            "port": "in-1"
+          },
+          "label": "Personel özellikleri"
+        },
+        {
+          "id": "e2",
+          "kind": "flow",
+          "from": {
+            "node": "assign",
+            "port": "out-2"
+          },
+          "to": {
+            "node": "produce",
+            "port": "in-2"
+          },
+          "label": "İş ataması"
+        },
+        {
+          "id": "e3",
+          "kind": "data",
+          "from": {
+            "node": "produce",
+            "port": "out-3"
+          },
+          "to": {
+            "node": "stock",
+            "port": "in-3"
+          },
+          "label": "Üretilen kaynak"
+        },
+        {
+          "id": "e4",
+          "kind": "data",
+          "from": {
+            "node": "stock",
+            "port": "out-4"
+          },
+          "to": {
+            "node": "upgrade",
+            "port": "in-4"
+          },
+          "label": "Geliştirme maliyeti"
+        },
+        {
+          "id": "e5",
+          "kind": "feedback",
+          "from": {
+            "node": "upgrade",
+            "port": "out-5"
+          },
+          "to": {
+            "node": "rooms",
+            "port": "in-5"
+          },
+          "label": "Yeni oda kapasitesi"
+        },
+        {
+          "id": "e6",
+          "kind": "influence",
+          "from": {
+            "node": "incident",
+            "port": "out-6"
+          },
+          "to": {
+            "node": "stock",
+            "port": "in-6"
+          },
+          "label": "Tüketim ve kayıp"
+        },
+        {
+          "id": "e7",
+          "kind": "flow",
+          "from": {
+            "node": "assign",
+            "port": "out-7"
+          },
+          "to": {
+            "node": "rooms",
+            "port": "in-7"
+          },
+          "label": "Yer değiştir"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "rooms": {
+            "x": 50,
+            "y": 60
+          },
+          "workers": {
+            "x": 330,
+            "y": 60
+          },
+          "assign": {
+            "x": 610,
+            "y": 60
+          },
+          "produce": {
+            "x": 890,
+            "y": 60
+          },
+          "stock": {
+            "x": 50,
+            "y": 280
+          },
+          "incident": {
+            "x": 330,
+            "y": 280
+          },
+          "upgrade": {
+            "x": 610,
+            "y": 280
+          }
+        }
+      }
+    }
+  ],
+  "crossEdges": []
+}

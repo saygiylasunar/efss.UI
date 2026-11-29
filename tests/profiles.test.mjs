@@ -1,2 +1,2 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {PROFILES,profileExample} from '../src/profiles.mjs';import {validateDocument} from '../src/ecosystem.mjs';
-for(const p of PROFILES)test('studio profile '+p.id,()=>{const g=profileExample(p.id);assert.deepEqual(validateDocument(JSON.parse(JSON.stringify(g))).errors,[]);assert.equal(g.graphs[0].nodes.length,p.systems.length);});
+for(const p of PROFILES)test('studio profile '+p.id,()=>{const g=profileExample(p.id);assert.deepEqual(validateDocument(JSON.parse(JSON.stringify(g))).errors,[]);assert.equal(g.graphs[0].nodes.length,p.systems.length);assert.ok(g.graphs[0].edges.length>0);assert.ok(g.graphs[0].edges.some(e=>e.kind==='feedback'));});

@@ -1,0 +1,496 @@
+{
+  "format": "efss.game-design",
+  "version": 2,
+  "project": {
+    "title": "Gerçek zamanlı takım çatışması",
+    "description": "Bullet Echo türünden esinlenen özgün, taslak mekanik şablonu; referans oyunun birebir GDD dosyası değildir.",
+    "vision": "",
+    "genre": "",
+    "audience": "",
+    "pillars": [],
+    "constraints": [],
+    "revisionNotes": []
+  },
+  "rootGraph": "root",
+  "graphs": [
+    {
+      "id": "root",
+      "title": "Ana grafik",
+      "description": "",
+      "parent": null,
+      "nodes": [
+        {
+          "id": "lobby",
+          "type": "match",
+          "title": "Maç",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "mode": null,
+            "phases": [],
+            "participants": null,
+            "winCondition": null,
+            "lossCondition": null,
+            "settlement": null
+          },
+          "inputs": [
+            {
+              "id": "in-6",
+              "label": "Yeni maç",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "in-7",
+              "label": "Eşleştirme ve otorite",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-0",
+              "label": "Kahraman seçimi",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "hero",
+          "type": "entity",
+          "title": "Kahraman",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "category": null,
+            "attributes": {},
+            "tags": [],
+            "inherits": null,
+            "components": [],
+            "spawnRules": []
+          },
+          "inputs": [
+            {
+              "id": "in-0",
+              "label": "Kahraman seçimi",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-1",
+              "label": "Rol ve özellik",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "out-9",
+              "label": "Kahraman yetenekleri",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "team",
+          "type": "team",
+          "title": "Takım",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "size": null,
+            "roles": [],
+            "alignment": null,
+            "synergies": [],
+            "sharedResources": []
+          },
+          "inputs": [
+            {
+              "id": "in-1",
+              "label": "Rol ve özellik",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-2",
+              "label": "Arena başlangıcı",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "type": "spatial",
+          "title": "Görüş ve hareket",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "coordinateSystem": null,
+            "dimensions": null,
+            "cellSize": null,
+            "adjacency": null,
+            "placementRules": [],
+            "navigation": null,
+            "visibility": null
+          },
+          "inputs": [
+            {
+              "id": "in-2",
+              "label": "Arena başlangıcı",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-3",
+              "label": "Konum ve görüş",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "combat",
+          "type": "combat",
+          "title": "Çatışma",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "mode": null,
+            "targeting": null,
+            "damage": null,
+            "range": null,
+            "accuracy": null,
+            "mitigation": null,
+            "deathPolicy": null
+          },
+          "inputs": [
+            {
+              "id": "in-3",
+              "label": "Konum ve görüş",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "in-4",
+              "label": "Yetenek etkisi",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "in-8",
+              "label": "Durum senkronizasyonu",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-5",
+              "label": "Maç sonucu",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "ability",
+          "type": "ability",
+          "title": "Yetenek",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "target": null,
+            "cost": null,
+            "cooldown": null,
+            "duration": null,
+            "effects": [],
+            "stacking": null
+          },
+          "inputs": [
+            {
+              "id": "in-9",
+              "label": "Kahraman yetenekleri",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-4",
+              "label": "Yetenek etkisi",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "network",
+          "type": "network",
+          "title": "Ağ sözleşmesi",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "authority": null,
+            "transport": null,
+            "matchmaking": null,
+            "replication": [],
+            "disconnectPolicy": null,
+            "validation": [],
+            "latencyPolicy": null
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-7",
+              "label": "Eşleştirme ve otorite",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "out-8",
+              "label": "Durum senkronizasyonu",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "reward",
+          "type": "reward",
+          "title": "Maç sonucu",
+          "status": "draft",
+          "description": "Tasarımcı tarafından doldurulacak sistem.",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "amount": null,
+            "unit": null,
+            "eligibility": null
+          },
+          "inputs": [
+            {
+              "id": "in-5",
+              "label": "Maç sonucu",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-6",
+              "label": "Yeni maç",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "kind": "flow",
+          "from": {
+            "node": "lobby",
+            "port": "out-0"
+          },
+          "to": {
+            "node": "hero",
+            "port": "in-0"
+          },
+          "label": "Kahraman seçimi"
+        },
+        {
+          "id": "e1",
+          "kind": "data",
+          "from": {
+            "node": "hero",
+            "port": "out-1"
+          },
+          "to": {
+            "node": "team",
+            "port": "in-1"
+          },
+          "label": "Rol ve özellik"
+        },
+        {
+          "id": "e2",
+          "kind": "flow",
+          "from": {
+            "node": "team",
+            "port": "out-2"
+          },
+          "to": {
+            "node": "map",
+            "port": "in-2"
+          },
+          "label": "Arena başlangıcı"
+        },
+        {
+          "id": "e3",
+          "kind": "data",
+          "from": {
+            "node": "map",
+            "port": "out-3"
+          },
+          "to": {
+            "node": "combat",
+            "port": "in-3"
+          },
+          "label": "Konum ve görüş"
+        },
+        {
+          "id": "e4",
+          "kind": "influence",
+          "from": {
+            "node": "ability",
+            "port": "out-4"
+          },
+          "to": {
+            "node": "combat",
+            "port": "in-4"
+          },
+          "label": "Yetenek etkisi"
+        },
+        {
+          "id": "e5",
+          "kind": "flow",
+          "from": {
+            "node": "combat",
+            "port": "out-5"
+          },
+          "to": {
+            "node": "reward",
+            "port": "in-5"
+          },
+          "label": "Maç sonucu"
+        },
+        {
+          "id": "e6",
+          "kind": "feedback",
+          "from": {
+            "node": "reward",
+            "port": "out-6"
+          },
+          "to": {
+            "node": "lobby",
+            "port": "in-6"
+          },
+          "label": "Yeni maç"
+        },
+        {
+          "id": "e7",
+          "kind": "influence",
+          "from": {
+            "node": "network",
+            "port": "out-7"
+          },
+          "to": {
+            "node": "lobby",
+            "port": "in-7"
+          },
+          "label": "Eşleştirme ve otorite"
+        },
+        {
+          "id": "e8",
+          "kind": "influence",
+          "from": {
+            "node": "network",
+            "port": "out-8"
+          },
+          "to": {
+            "node": "combat",
+            "port": "in-8"
+          },
+          "label": "Durum senkronizasyonu"
+        },
+        {
+          "id": "e9",
+          "kind": "data",
+          "from": {
+            "node": "hero",
+            "port": "out-9"
+          },
+          "to": {
+            "node": "ability",
+            "port": "in-9"
+          },
+          "label": "Kahraman yetenekleri"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "lobby": {
+            "x": 50,
+            "y": 60
+          },
+          "hero": {
+            "x": 330,
+            "y": 60
+          },
+          "team": {
+            "x": 610,
+            "y": 60
+          },
+          "map": {
+            "x": 890,
+            "y": 60
+          },
+          "combat": {
+            "x": 50,
+            "y": 280
+          },
+          "ability": {
+            "x": 330,
+            "y": 280
+          },
+          "network": {
+            "x": 610,
+            "y": 280
+          },
+          "reward": {
+            "x": 890,
+            "y": 280
+          }
+        }
+      }
+    }
+  ],
+  "crossEdges": []
+}
