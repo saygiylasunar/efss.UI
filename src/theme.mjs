@@ -365,7 +365,8 @@ export const NODE_STYLE=Object.fromEntries(GROUPS.flatMap(g=>g.types.map((t,i)=>
 export function nodeStyle(type,override){return Object.hasOwn(COLORS,override)?COLORS[override]:NODE_STYLE[type]||COLORS.steel;}
 export function mixColor(a,b,amount){const rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));return '#'+rgb(a).map((v,i)=>Math.round(v*(1-amount)+rgb(b)[i]*amount).toString(16).padStart(2,'0')).join('');}
 export const LINK_COLORS={flow:'#83d3ff',data:'#49e4e1',dependency:'#ecb95c',verification:'#ae99f6',influence:'#f39ac9',feedback:'#aaf6d9',tradeoff:'#f48c84'};
-export const FONT_STACK='"Segoe UI",system-ui,Arial,sans-serif';
+export const FONT_STACK='"Source Sans 3","Segoe UI",system-ui,Arial,sans-serif';
+export const TITLE_FONT_STACK='"Exo 2","Source Sans 3","Segoe UI",system-ui,Arial,sans-serif';
 
 export const GRADIENTS=[
  {id:'aero',label:'Aero Glass',secondary:'ice'},

@@ -1,3 +1,5 @@
+@font-face{font-family:"Exo 2";src:url("vendor/fonts/exo2/Exo2.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("vendor/fonts/source-sans-3/SourceSans3.ttf") format("truetype");font-style:normal;font-weight:200 900;font-display:swap}
 :root {
  color-scheme: dark; --font:"Segoe UI",system-ui,Arial,sans-serif;
  --bg:#14181b; --canvas:#151b1e; --panel:#1d2428; --raised:#252e33;
@@ -123,3 +125,15 @@ aside{background:radial-gradient(ellipse at 0% 0%,#5d9cd32b,transparent 45%),rad
 .aero-preview[data-effect="bubble"]:after{content:"";position:absolute;right:7px;top:6px;width:43px;height:25px;background:radial-gradient(circle at 30% 40%,#fff5 0,transparent 4px,#d9f7ff6b 5px,transparent 6px),radial-gradient(circle at 76% 72%,#fff3 0,transparent 5px,#d9f7ff70 6px,transparent 7px);pointer-events:none}
 .aero-preview[data-effect="none"]{box-shadow:none}
 .color-picker select{width:100%}
+
+/* Fixed EFSS typography: futuristic display, neutral reading, monospace data. */
+:root{--font:"Source Sans 3","Segoe UI",system-ui,Arial,sans-serif;--font-title:"Exo 2","Source Sans 3","Segoe UI",system-ui,Arial,sans-serif;--font-code:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+body{font-size:15px}
+.brand strong,h2,.eyebrow,.brand small,.project-field small,.nodeBadge,.palette-group summary{font-family:var(--font-title)}
+.brand strong{font-weight:700;letter-spacing:-.5px}
+.brand small,.eyebrow,.project-field small{font-weight:600;letter-spacing:1.2px}
+h2{font-weight:650}
+#palette button{font-size:13px}
+label,summary,.canvas-toolbar button,.canvas-toolbar select{font-size:13px}
+#inspector textarea{font-family:var(--font);font-size:14px}
+#inspector textarea[data-code],.edge textarea{font-family:var(--font-code);font-size:12px}

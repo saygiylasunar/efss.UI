@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EFSS.UI · Game Design Studio</title>
+<link rel="preload" href="vendor/fonts/exo2/Exo2.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="vendor/fonts/source-sans-3/SourceSans3.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="vendor/litegraph/litegraph.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>EFSS<span>.UI</span></strong><small>GAME DESIGN STUDIO</small></div></div>
  <div class="project-field"><small>PROJE</small><input id="project" aria-label="Proje adı" value="Yeni oyun tasarımı"></div>
- <div class="toolbar"><button id="new">Yeni</button><button id="open">İçe aktar</button><a id="export" class="primary button" href="#" download="game-design.json">JSON dışa aktar <span aria-hidden="true">↗</span></a><input id="file" type="file" accept=".json,application/json" hidden><button id="preferences" title="Görünüm tercihleri" aria-label="Görünüm tercihleri">⚙</button></div>
+ <div class="toolbar"><button id="new">Yeni</button><button id="open">İçe aktar</button><a id="export" class="primary button" href="#" download="game-design.json">JSON dışa aktar <span aria-hidden="true">↗</span></a><input id="file" type="file" accept=".json,application/json" hidden></div>
 </header>
 <div class="workspace">
  <aside class="library">
@@ -25,6 +27,6 @@
  <aside class="inspector"><div class="section-heading"><span class="eyebrow">DÜZENLE</span><h2>Özellikler</h2></div><div id="inspector">Bir düğüm seç.</div><hr><div class="section-heading"><span class="eyebrow">İLİŞKİLER</span><h2>Bağlantılar</h2></div><div id="edges"></div><div id="issues" aria-live="polite" hidden></div></aside>
 </div>
 <footer><span id="status" role="status" aria-live="polite">Yükleniyor…</span><span id="counts">EFSS JSON v2</span></footer>
-<dialog id="settings"><div class="section-heading"><span class="eyebrow">KİŞİSEL TERCİHLER</span><h2>Dark Aero</h2></div><p>36 renkli düğüm paleti, cam yüzeyler ve gece tonları. </p><p>Varsayılan yazı tipi sistem fontudur. Adobe Fonts isteğe bağlıdır; proje dosyalarına kaydedilmez.</p><details><summary>Adobe Fonts / özel font</summary><label>Web Project Kit ID<input id="kit" placeholder="abc1234"></label><label>Font ailesi<input id="font" placeholder="source-sans-3"></label><button id="applyFont">Uygula</button> <button id="resetFont">Varsayılana dön</button></details><form method="dialog"><button class="primary">Kapat</button></form></dialog>
+
 <script src="vendor/litegraph/litegraph.js"></script><script type="module" src="src/editor.mjs"></script>
 </body></html>
