@@ -7,7 +7,7 @@ Node.js 20+ ile:
 npm test
 npm start
 ```
-http://localhost:8080 adresini aç. Harici paket kurulumu gerekmez; Node.js yerel HTTP sunucusu kullanılır. İlk açılışta ana grafik ve savaş alt grafiği olan örnek gelir. Üst seçim ile grafikler arasında geç; Sistem/Alt sistem düğümünden alt grafik oluştur. Boş alana tıklayınca proje sözleşmesini ve grafikler arası bağlantıları JSON olarak düzenleyebilirsin. Düğümde referans ve etki alanı; bağlantıda koşul/etki JSON alanı vardır. Soldan düğüm ekle, portları sürükleyerek bağla, sağdan mantık ve parametreleri düzenle. Bir portun türünü değiştirmek/silmek için önce ona bağlı bağlantıları kaldır. JSON içe/dışa aktarım ve geçerli grafiğin yerel otomatik kaydı vardır. CDN'den sabit sürümlü LiteGraph.js 0.7.18 (MIT) yüklenir; çevrimdışı çalışma için bağımlılığı yerelleştirmek gerekir.
+http://localhost:8080 adresini aç. Harici paket kurulumu gerekmez; Node.js yerel HTTP sunucusu kullanılır. İlk açılışta ana grafik ve savaş alt grafiği olan örnek gelir. Üst seçim ile grafikler arasında geç; Sistem/Alt sistem düğümünden alt grafik oluştur. Boş alana tıklayınca proje sözleşmesini ve grafikler arası bağlantıları JSON olarak düzenleyebilirsin. Düğümde referans ve etki alanı; bağlantıda koşul/etki JSON alanı vardır. Soldan düğüm ekle, portları sürükleyerek bağla, sağdan mantık ve parametreleri düzenle. Bir portun türünü değiştirmek/silmek için önce ona bağlı bağlantıları kaldır. JSON içe/dışa aktarım ve geçerli grafiğin yerel otomatik kaydı vardır. LiteGraph kaynak kodu MIT lisansıyla sabit upstream commit'ten vendor dizinine alınmıştır; editör çevrimdışı çalışır. Adobe web fontu isteğe bağlı olarak internet ister.
 
 Port satırı: `id | flow | any | Akış`. İlişki anahtarları: flow, data, dependency, verification, influence, feedback, tradeoff. Aynı ilişki türündeki portlar görsel olarak bağlanabilir, veri tipi uyumluluğu denetimde kontrol edilir. Bir giriş tek bağlantı alır; birleşim için ayrı girişler ekle. Düğüm ve portlar semantik türlere göre denetlenir. Düğüm tiplerinin öneri parametreleri boş/null olarak başlar; değerleri tasarımcı belirler.
 
@@ -22,7 +22,7 @@ Dışa aktarılan dosyayı hedef oyunda `.efss/game-design.json` olarak sakla. `
 - Her kural için kaynak, gerekçe, parametre ve doğrulanabilir kabul koşulu yaz; belirsizleri taslak olarak işaretle.
 
 ## Tipografi ve kaynak
-Türkçe UTF-8, Segoe UI/Arial fallback. Adobe Fonts web kit ID ve font ailesi ayarlanabilir; lisanslı font dosyaları depoya dahil edilmez. Kullanılan açık kaynak bileşen: https://github.com/jagenjo/litegraph.js (MIT, 0.7.18). ComfyUI görsel yaklaşımı ve CuvukVerse/tools/cuvukgraph v2 semantiği referans alınmıştır. ComfyUI kodu kopyalanmamıştır.
+Türkçe UTF-8, Segoe UI/Arial fallback. Adobe Fonts web kit ID ve font ailesi ayarlanabilir; lisanslı font dosyaları depoya dahil edilmez. Kullanılan açık kaynak bileşen: https://github.com/jagenjo/litegraph.js (MIT, upstream commit 0555a2f). ComfyUI görsel yaklaşımı ve CuvukVerse/tools/cuvukgraph v2 semantiği referans alınmıştır. ComfyUI kodu kopyalanmamıştır.
 
 ## Indie Studio kapsamı
 Yedi referans mekanik ailesi için tür şablonları ve 15 yeni alan odaklı düğüm tipi eklendi. Şablonlar taslak başlangıç noktasıdır; örnek bağlantılar ve değerler tasarımcı tarafından uyarlanmalıdır. [Kapsam](docs/studio-scope.md).
