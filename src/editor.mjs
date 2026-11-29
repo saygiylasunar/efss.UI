@@ -2,6 +2,7 @@ import {TYPES,REL,STATES,uid,node,blank,validate,migrate,example,decisionExample
 import {upgrade,fresh,graphRecord,localGraph,validateDocument,impact,ecosystemExample,replaceActiveGraph,availableCrossPorts,connectCross} from './ecosystem.mjs';
 import {PROFILES,profileExample} from './profiles.mjs';
 import {readiness} from './readiness.mjs';
+import {damExample} from './dam-example.mjs';
 const $=id=>document.getElementById(id),clone=o=>JSON.parse(JSON.stringify(o)),KEY='efss.ui.graph.v1';
 const status=s=>$('status').textContent=s;
 const make=(tag,text,parent)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;};
@@ -15,7 +16,7 @@ function snapshotDocument(){return replaceActiveGraph(doc,active,snapshot());}
 function graphMenu(){const s=$('graphSelect');s.replaceChildren();for(const g of doc.graphs){const o=make('option',g.title+' · '+g.id,s);o.value=g.id;}s.value=active;}
 function canRemove(n){const id=n.properties.design.id,d=snapshotDocument();return !d.graphs.some(g=>g.parent?.graph===active&&g.parent?.node===id||g.nodes.some(x=>(x.refs||[]).some(r=>r.graph===active&&r.node===id)))&&!d.crossEdges.some(e=>[e.from,e.to].some(p=>p.graph===active&&p.node===id));}
 function removeNode(n){if(!canRemove(n)){status('Önce alt grafik, çapraz bağlantı ve referansları kaldır.');return;}graph.remove(n);selected=null;dirty=true;inspect();report();}
-function openDocument(input,id=null){const next=upgrade(input),v=validateDocument(next);if(v.errors.length)throw Error(v.errors.join(' · '));doc=next;active=id&&doc.graphs.some(g=>g.id===id)?id:doc.rootGraph;project=clone(doc.project);graphMenu();load(localGraph(doc.graphs.find(g=>g.id===active),project));}
+function openDocument(input,id=null){const next=upgrade(input),v=validateDocument(next);if(v.errors.length)throw Error(v.errors.join(' · '));const previous=snapshotDocument(),previousActive=active;try{doc=next;active=id&&doc.graphs.some(g=>g.id===id)?id:doc.rootGraph;project=clone(doc.project);graphMenu();load(localGraph(doc.graphs.find(g=>g.id===active),project));}catch(e){doc=previous;active=previousActive;project=clone(doc.project);graphMenu();load(localGraph(doc.graphs.find(g=>g.id===active),project));throw e;}}
 $('graphSelect').onchange=()=>{try{openDocument(snapshotDocument(),$('graphSelect').value);}catch(e){graphMenu();status(e.message);}};
 const sig=(a,p,b,q)=>JSON.stringify([a,p,b,q]);
 function ports(n){const d=n.properties.design;for(const p of d.inputs)n.addInput(p.label,p.kind);for(const p of d.outputs)n.addOutput(p.label,p.kind);}
@@ -68,7 +69,7 @@ $('export').onclick=()=>{const v=report();if(v.errors.length){status('Önce yap�
 function applyFont(){const kit=$('kit').value.trim(),font=$('font').value.trim();if(kit&&!/^[a-z0-9]{5,12}$/i.test(kit)){status('Geçersiz Adobe kit ID.');return;}if(font&&!/^[a-zA-Z0-9 _-]{1,100}$/.test(font)){status('Geçersiz font ailesi.');return;}document.getElementById('adobeKit')?.remove();if(kit){const link=make('link');link.id='adobeKit';link.rel='stylesheet';link.href='https://use.typekit.net/'+kit+'.css';document.head.append(link);}const stack=(font?'"'+font+'",':'')+'"Segoe UI",Arial,sans-serif';document.documentElement.style.setProperty('--font',stack);canvas.title_text_font='bold 14px '+stack;canvas.inner_text_font='12px '+stack;document.fonts?.ready.then(()=>canvas.setDirty(true,true));try{localStorage.setItem('efss.font',JSON.stringify({kit,font}));}catch{}status('Font ayarı güncellendi.');}
 $('applyFont').onclick=applyFont;try{const f=JSON.parse(localStorage.getItem('efss.font')||'{}');$('kit').value=f.kit||'';$('font').value=f.font||'';if(f.kit||f.font)applyFont();}catch{}
 const resize=()=>{const r=$('canvasWrap').getBoundingClientRect();canvas.resize(Math.max(1,Math.floor(r.width)),Math.max(1,Math.floor(r.height)));};new ResizeObserver(resize).observe($('canvasWrap'));resize();
-for(const p of PROFILES){const o=make('option',p.title,$('profileSelect'));o.value=p.id;}
-$('profileSelect').onchange=()=>{const id=$('profileSelect').value;if(id&&confirm('Mevcut grafik yerine tür şablonu açılsın mı?')){try{openDocument(profileExample(id));status('Taslak şablon açıldı; kuralları ve ilişkileri uyarlayın.');}catch(e){status(e.message);}}$('profileSelect').value='';};
+for(const p of PROFILES){const o=make('option',p.title,$('profileSelect'));o.value=p.id;}make('option','Örnek: Baraj Kolonisi',$('profileSelect')).value='dam-example';
+$('profileSelect').onchange=()=>{const id=$('profileSelect').value;if(id&&confirm('Mevcut grafik yerine tür şablonu açılsın mı?')){try{openDocument(id==='dam-example'?damExample():profileExample(id));status('Taslak şablon açıldı; kuralları ve ilişkileri uyarlayın.');}catch(e){status(e.message);}}$('profileSelect').value='';};
 try{const saved=localStorage.getItem(KEY);openDocument(saved?JSON.parse(saved):ecosystemExample());status('Hazır · JSON tasarım editörü');}catch(e){openDocument(ecosystemExample());status('Yerel grafik açılamadı: '+e.message);}
 let last='';setInterval(()=>{try{const g=snapshotDocument(),s=JSON.stringify(g);if(s!==last&&!validateDocument(g).errors.length){localStorage.setItem(KEY,s);last=s;}dirty=false;}catch(e){status('Yerel kayıt hatası: '+e.message);}},1500);
