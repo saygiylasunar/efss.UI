@@ -1,21 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EFSS game design v1",
+  "title": "EFSS game design v2",
   "type": "object",
   "required": [
     "format",
     "version",
     "project",
-    "nodes",
-    "edges",
-    "layout"
+    "rootGraph",
+    "graphs",
+    "crossEdges"
   ],
   "properties": {
     "format": {
       "const": "efss.game-design"
     },
     "version": {
-      "const": 1
+      "const": 2
     },
     "project": {
       "type": "object",
@@ -31,42 +31,21 @@
         }
       }
     },
-    "nodes": {
+    "rootGraph": {
+      "type": "string"
+    },
+    "graphs": {
       "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
       "items": {
-        "$ref": "#/$defs/node"
+        "$ref": "#/$defs/graph"
       }
     },
-    "edges": {
+    "crossEdges": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/edge"
-      }
-    },
-    "layout": {
-      "type": "object",
-      "required": [
-        "nodes"
-      ],
-      "properties": {
-        "nodes": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "object",
-            "required": [
-              "x",
-              "y"
-            ],
-            "properties": {
-              "x": {
-                "type": "number"
-              },
-              "y": {
-                "type": "number"
-              }
-            }
-          }
-        }
+        "$ref": "#/$defs/crossEdge"
       }
     }
   },
@@ -145,7 +124,26 @@
             "balance",
             "loop",
             "risk",
-            "note"
+            "note",
+            "vision",
+            "experience",
+            "dynamic",
+            "asset",
+            "variable",
+            "formula",
+            "fsm",
+            "transition",
+            "session",
+            "interface",
+            "technical",
+            "metric",
+            "invariant",
+            "test",
+            "content",
+            "strategy",
+            "hypothesis",
+            "milestone",
+            "subgraph"
           ]
         },
         "title": {
@@ -188,6 +186,28 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/port"
+          }
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "graph",
+              "node",
+              "relation"
+            ],
+            "properties": {
+              "graph": {
+                "type": "string"
+              },
+              "node": {
+                "type": "string"
+              },
+              "relation": {
+                "type": "string"
+              }
+            }
           }
         }
       }
@@ -239,6 +259,149 @@
         },
         "label": {
           "type": "string"
+        },
+        "semantics": {
+          "type": "object"
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "parent",
+        "nodes",
+        "edges",
+        "layout"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parent": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "graph",
+                "node"
+              ],
+              "properties": {
+                "graph": {
+                  "type": "string"
+                },
+                "node": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "layout": {
+          "type": "object",
+          "required": [
+            "nodes"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossEndpoint": {
+      "type": "object",
+      "required": [
+        "graph",
+        "node",
+        "port"
+      ],
+      "properties": {
+        "graph": {
+          "type": "string"
+        },
+        "node": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      }
+    },
+    "crossEdge": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "from",
+        "to",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "flow",
+            "data",
+            "dependency",
+            "verification",
+            "influence",
+            "feedback",
+            "tradeoff"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/crossEndpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/crossEndpoint"
+        },
+        "label": {
+          "type": "string"
+        },
+        "semantics": {
+          "type": "object"
         }
       }
     }

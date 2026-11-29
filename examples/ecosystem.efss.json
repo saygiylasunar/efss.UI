@@ -1,0 +1,1139 @@
+{
+  "format": "efss.game-design",
+  "version": 2,
+  "project": {
+    "title": "Örnek: karar ve gelişim döngüsü",
+    "description": "Örnek tasarım; oyun değerleri ve psikoloji hipotezleri onaylanmış değildir.",
+    "vision": "Sonsuz macera döngüsü (taslak örnek)",
+    "genre": "Macera / RPG",
+    "audience": "",
+    "pillars": [
+      "Anlaşılır kararlar",
+      "Tekrar oynanabilirlik",
+      "Dengeli gelişim"
+    ],
+    "constraints": [],
+    "revisionNotes": []
+  },
+  "rootGraph": "root",
+  "graphs": [
+    {
+      "id": "root",
+      "title": "Ana grafik",
+      "description": "",
+      "parent": null,
+      "nodes": [
+        {
+          "id": "player",
+          "type": "player",
+          "title": "Oyuncu",
+          "status": "draft",
+          "description": "",
+          "rules": "Hedef: ilerleme; seçenekleri değerlendirebilir.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "objective": null,
+            "availableInformation": [],
+            "strategies": []
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-0",
+              "label": "Başla",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "adventure",
+          "type": "mechanic",
+          "title": "Macera",
+          "status": "draft",
+          "description": "",
+          "rules": "Yeni karşılaşmayı başlat.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {},
+          "inputs": [
+            {
+              "id": "in-0",
+              "label": "Başla",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-9",
+              "label": "Yeniden dene",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "in-13",
+              "label": "Yeni güç seviyesi",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-1",
+              "label": "Yeni olay",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "encounter",
+          "type": "event",
+          "title": "Karşılaşma",
+          "status": "draft",
+          "description": "",
+          "rules": "Olayı ağırlıklara göre seç.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "outcomes": [],
+            "probabilityModel": null
+          },
+          "inputs": [
+            {
+              "id": "in-1",
+              "label": "Yeni olay",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-2",
+              "label": "Karşılaşma",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "decision",
+          "type": "decision",
+          "title": "Savaş veya kaç",
+          "status": "draft",
+          "description": "",
+          "rules": "Oyuncu mevcut duruma göre seçenek seçer.",
+          "rationale": "Tasarım hipotezi; oyuncu testi ve ölçüm ile doğrulanmalı.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "actor": null,
+            "alternatives": [],
+            "information": [],
+            "utility": null
+          },
+          "inputs": [
+            {
+              "id": "in-2",
+              "label": "Karşılaşma",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-14",
+              "label": "Algılanan maliyet",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-3",
+              "label": "Savaş",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "out-4",
+              "label": "Kaç",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "combat",
+          "type": "system",
+          "title": "Savaş",
+          "status": "draft",
+          "description": "",
+          "rules": "Savaş sonucu hesaplanır.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {},
+          "inputs": [
+            {
+              "id": "in-3",
+              "label": "Savaş",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-5",
+              "label": "Sonuç",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "detail",
+              "label": "Savaş bağlamı",
+              "kind": "data",
+              "dataType": "combat_context"
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "type": "condition",
+          "title": "Başarılı mı?",
+          "status": "draft",
+          "description": "",
+          "rules": "Başarı ve başarısızlık dallarını ayır.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "predicate": null
+          },
+          "inputs": [
+            {
+              "id": "in-5",
+              "label": "Sonuç",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-6",
+              "label": "Başarılı",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "out-7",
+              "label": "Başarısız",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "retreat",
+          "type": "action",
+          "title": "Geri çekil",
+          "status": "draft",
+          "description": "",
+          "rules": "Karşılaşmayı sonlandır, maliyeti uygula.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "cost": null,
+            "requirements": [],
+            "effects": []
+          },
+          "inputs": [
+            {
+              "id": "in-4",
+              "label": "Kaç",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-8",
+              "label": "Toparlan",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "recovery",
+          "type": "mechanic",
+          "title": "Toparlanma",
+          "status": "draft",
+          "description": "",
+          "rules": "Başarısızlıktan sonra tekrar giriş sağla.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {},
+          "inputs": [
+            {
+              "id": "in-7",
+              "label": "Başarısız",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-8",
+              "label": "Toparlan",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-9",
+              "label": "Yeniden dene",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "out-18",
+              "label": "Toparlanma",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "reward",
+          "type": "reward",
+          "title": "Ödül",
+          "status": "draft",
+          "description": "",
+          "rules": "Başarılı sonuca göre kaynak ve XP üret.",
+          "rationale": "Tasarım hipotezi; oyuncu testi ve ölçüm ile doğrulanmalı.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "amount": null,
+            "unit": null,
+            "eligibility": null
+          },
+          "inputs": [
+            {
+              "id": "in-6",
+              "label": "Başarılı",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-15",
+              "label": "Ödül dengesi",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "in-20",
+              "label": "Risk ve ödül",
+              "kind": "tradeoff",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-10",
+              "label": "Kaynak kazanımı",
+              "kind": "data",
+              "dataType": "resource_delta"
+            },
+            {
+              "id": "out-11",
+              "label": "XP kazanımı",
+              "kind": "data",
+              "dataType": "xp_delta"
+            }
+          ]
+        },
+        {
+          "id": "growth",
+          "type": "progression",
+          "title": "Gelişim",
+          "status": "draft",
+          "description": "",
+          "rules": "Kaynakları gelişime dönüştür.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "curve": null,
+            "thresholds": []
+          },
+          "inputs": [
+            {
+              "id": "in-11",
+              "label": "XP kazanımı",
+              "kind": "data",
+              "dataType": "xp_delta"
+            },
+            {
+              "id": "in-12",
+              "label": "Harcanabilir kaynak",
+              "kind": "data",
+              "dataType": "resource_state"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-13",
+              "label": "Yeni güç seviyesi",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "out-16",
+              "label": "İlerleme algısı",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "out-17",
+              "label": "Döngü",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "resource",
+          "type": "resource",
+          "title": "Kaynak ekonomisi",
+          "status": "draft",
+          "description": "",
+          "rules": "Üretim ve harcamayı ayrı takip et.",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "unit": null,
+            "initial": null,
+            "min": null,
+            "max": null,
+            "sources": [],
+            "sinks": []
+          },
+          "inputs": [
+            {
+              "id": "in-10",
+              "label": "Kaynak kazanımı",
+              "kind": "data",
+              "dataType": "resource_delta"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-12",
+              "label": "Harcanabilir kaynak",
+              "kind": "data",
+              "dataType": "resource_state"
+            },
+            {
+              "id": "out-19",
+              "label": "Kaynak sınırları",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "type": "risk",
+          "title": "Risk / bedel",
+          "status": "draft",
+          "description": "",
+          "rules": "Seçeneklerin maliyetini oyuncuya anlaşılır göster.",
+          "rationale": "Tasarım hipotezi; oyuncu testi ve ölçüm ile doğrulanmalı.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "probability": null,
+            "cost": null,
+            "mitigation": null
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-14",
+              "label": "Algılanan maliyet",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "out-20",
+              "label": "Risk ve ödül",
+              "kind": "tradeoff",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "motivation",
+          "type": "motivation",
+          "title": "Yetkinlik hissi",
+          "status": "draft",
+          "description": "",
+          "rules": "Gelişimi görünür kıl.",
+          "rationale": "Tasarım hipotezi; oyuncu testi ve ölçüm ile doğrulanmalı.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "hypothesis": null,
+            "metric": null
+          },
+          "inputs": [
+            {
+              "id": "in-16",
+              "label": "İlerleme algısı",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "balance",
+          "type": "balance",
+          "title": "Denge kontrolü",
+          "status": "draft",
+          "description": "",
+          "rules": "Ödül, zorluk ve maliyet dengesini değerlendir.",
+          "rationale": "Tasarım hipotezi; oyuncu testi ve ölçüm ile doğrulanmalı.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "metric": null,
+            "target": null,
+            "tolerance": null
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-15",
+              "label": "Ödül dengesi",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "type": "acceptance",
+          "title": "Döngü kabulü",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "Başarı ödül ve gelişim üretir; kaçış ve başarısızlık yeniden maceraya dönebilir; kaynak sınırları korunur.",
+          "reference": "",
+          "parameters": {},
+          "inputs": [
+            {
+              "id": "in-17",
+              "label": "Döngü",
+              "kind": "verification",
+              "dataType": "any"
+            },
+            {
+              "id": "in-18",
+              "label": "Toparlanma",
+              "kind": "verification",
+              "dataType": "any"
+            },
+            {
+              "id": "in-19",
+              "label": "Kaynak sınırları",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ],
+          "outputs": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "kind": "flow",
+          "from": {
+            "node": "player",
+            "port": "out-0"
+          },
+          "to": {
+            "node": "adventure",
+            "port": "in-0"
+          },
+          "label": "Başla"
+        },
+        {
+          "id": "e1",
+          "kind": "flow",
+          "from": {
+            "node": "adventure",
+            "port": "out-1"
+          },
+          "to": {
+            "node": "encounter",
+            "port": "in-1"
+          },
+          "label": "Yeni olay"
+        },
+        {
+          "id": "e2",
+          "kind": "flow",
+          "from": {
+            "node": "encounter",
+            "port": "out-2"
+          },
+          "to": {
+            "node": "decision",
+            "port": "in-2"
+          },
+          "label": "Karşılaşma"
+        },
+        {
+          "id": "e3",
+          "kind": "flow",
+          "from": {
+            "node": "decision",
+            "port": "out-3"
+          },
+          "to": {
+            "node": "combat",
+            "port": "in-3"
+          },
+          "label": "Savaş"
+        },
+        {
+          "id": "e4",
+          "kind": "flow",
+          "from": {
+            "node": "decision",
+            "port": "out-4"
+          },
+          "to": {
+            "node": "retreat",
+            "port": "in-4"
+          },
+          "label": "Kaç"
+        },
+        {
+          "id": "e5",
+          "kind": "flow",
+          "from": {
+            "node": "combat",
+            "port": "out-5"
+          },
+          "to": {
+            "node": "result",
+            "port": "in-5"
+          },
+          "label": "Sonuç"
+        },
+        {
+          "id": "e6",
+          "kind": "flow",
+          "from": {
+            "node": "result",
+            "port": "out-6"
+          },
+          "to": {
+            "node": "reward",
+            "port": "in-6"
+          },
+          "label": "Başarılı"
+        },
+        {
+          "id": "e7",
+          "kind": "flow",
+          "from": {
+            "node": "result",
+            "port": "out-7"
+          },
+          "to": {
+            "node": "recovery",
+            "port": "in-7"
+          },
+          "label": "Başarısız"
+        },
+        {
+          "id": "e8",
+          "kind": "flow",
+          "from": {
+            "node": "retreat",
+            "port": "out-8"
+          },
+          "to": {
+            "node": "recovery",
+            "port": "in-8"
+          },
+          "label": "Toparlan"
+        },
+        {
+          "id": "e9",
+          "kind": "feedback",
+          "from": {
+            "node": "recovery",
+            "port": "out-9"
+          },
+          "to": {
+            "node": "adventure",
+            "port": "in-9"
+          },
+          "label": "Yeniden dene"
+        },
+        {
+          "id": "e10",
+          "kind": "data",
+          "from": {
+            "node": "reward",
+            "port": "out-10"
+          },
+          "to": {
+            "node": "resource",
+            "port": "in-10"
+          },
+          "label": "Kaynak kazanımı"
+        },
+        {
+          "id": "e11",
+          "kind": "data",
+          "from": {
+            "node": "reward",
+            "port": "out-11"
+          },
+          "to": {
+            "node": "growth",
+            "port": "in-11"
+          },
+          "label": "XP kazanımı"
+        },
+        {
+          "id": "e12",
+          "kind": "data",
+          "from": {
+            "node": "resource",
+            "port": "out-12"
+          },
+          "to": {
+            "node": "growth",
+            "port": "in-12"
+          },
+          "label": "Harcanabilir kaynak"
+        },
+        {
+          "id": "e13",
+          "kind": "feedback",
+          "from": {
+            "node": "growth",
+            "port": "out-13"
+          },
+          "to": {
+            "node": "adventure",
+            "port": "in-13"
+          },
+          "label": "Yeni güç seviyesi"
+        },
+        {
+          "id": "e14",
+          "kind": "influence",
+          "from": {
+            "node": "risk",
+            "port": "out-14"
+          },
+          "to": {
+            "node": "decision",
+            "port": "in-14"
+          },
+          "label": "Algılanan maliyet"
+        },
+        {
+          "id": "e15",
+          "kind": "influence",
+          "from": {
+            "node": "balance",
+            "port": "out-15"
+          },
+          "to": {
+            "node": "reward",
+            "port": "in-15"
+          },
+          "label": "Ödül dengesi"
+        },
+        {
+          "id": "e16",
+          "kind": "influence",
+          "from": {
+            "node": "growth",
+            "port": "out-16"
+          },
+          "to": {
+            "node": "motivation",
+            "port": "in-16"
+          },
+          "label": "İlerleme algısı"
+        },
+        {
+          "id": "e17",
+          "kind": "verification",
+          "from": {
+            "node": "growth",
+            "port": "out-17"
+          },
+          "to": {
+            "node": "test",
+            "port": "in-17"
+          },
+          "label": "Döngü"
+        },
+        {
+          "id": "e18",
+          "kind": "verification",
+          "from": {
+            "node": "recovery",
+            "port": "out-18"
+          },
+          "to": {
+            "node": "test",
+            "port": "in-18"
+          },
+          "label": "Toparlanma"
+        },
+        {
+          "id": "e19",
+          "kind": "verification",
+          "from": {
+            "node": "resource",
+            "port": "out-19"
+          },
+          "to": {
+            "node": "test",
+            "port": "in-19"
+          },
+          "label": "Kaynak sınırları"
+        },
+        {
+          "id": "e20",
+          "kind": "tradeoff",
+          "from": {
+            "node": "risk",
+            "port": "out-20"
+          },
+          "to": {
+            "node": "reward",
+            "port": "in-20"
+          },
+          "label": "Risk ve ödül"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "player": {
+            "x": 30,
+            "y": 30
+          },
+          "adventure": {
+            "x": 300,
+            "y": 30
+          },
+          "encounter": {
+            "x": 570,
+            "y": 30
+          },
+          "decision": {
+            "x": 840,
+            "y": 30
+          },
+          "combat": {
+            "x": 1110,
+            "y": 30
+          },
+          "result": {
+            "x": 1380,
+            "y": 30
+          },
+          "retreat": {
+            "x": 840,
+            "y": 260
+          },
+          "recovery": {
+            "x": 1380,
+            "y": 260
+          },
+          "reward": {
+            "x": 1110,
+            "y": 470
+          },
+          "growth": {
+            "x": 570,
+            "y": 470
+          },
+          "resource": {
+            "x": 840,
+            "y": 470
+          },
+          "risk": {
+            "x": 1110,
+            "y": 260
+          },
+          "motivation": {
+            "x": 300,
+            "y": 470
+          },
+          "balance": {
+            "x": 570,
+            "y": 260
+          },
+          "test": {
+            "x": 30,
+            "y": 470
+          }
+        }
+      }
+    },
+    {
+      "id": "combat-detail",
+      "title": "Savaş ayrıntıları",
+      "description": "",
+      "parent": {
+        "graph": "root",
+        "node": "combat"
+      },
+      "nodes": [
+        {
+          "id": "hp",
+          "type": "variable",
+          "title": "Can",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "dataType": "integer",
+            "unit": "HP",
+            "initial": null,
+            "min": 0,
+            "max": null,
+            "scope": "project"
+          },
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "id": "damage",
+          "type": "formula",
+          "title": "Hasar formülü",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "expression": {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "subtract",
+                  "args": [
+                    {
+                      "ref": "attack"
+                    },
+                    {
+                      "ref": "defense"
+                    }
+                  ]
+                }
+              ]
+            },
+            "unit": "HP",
+            "rounding": null
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "damage",
+              "label": "Hasar",
+              "kind": "data",
+              "dataType": "hp_delta"
+            }
+          ]
+        },
+        {
+          "id": "state",
+          "type": "state",
+          "title": "Savaş durumu",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "variables": {}
+          },
+          "inputs": [
+            {
+              "id": "damage",
+              "label": "Hasar",
+              "kind": "data",
+              "dataType": "hp_delta"
+            }
+          ],
+          "outputs": []
+        },
+        {
+          "id": "transition",
+          "type": "transition",
+          "title": "Savaş sonucu",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "trigger": null,
+            "guard": null,
+            "effects": []
+          },
+          "inputs": [],
+          "outputs": [],
+          "refs": [
+            {
+              "graph": "combat-detail",
+              "node": "state",
+              "relation": "from"
+            }
+          ]
+        },
+        {
+          "id": "asset",
+          "type": "asset",
+          "title": "Düşman varlığı",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "category": null,
+            "attributes": {},
+            "assetPath": null
+          },
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "id": "fsm",
+          "type": "fsm",
+          "title": "Savaş durum makinesi",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "initialState": null,
+            "terminalStates": []
+          },
+          "inputs": [
+            {
+              "id": "context",
+              "label": "Bağlam",
+              "kind": "data",
+              "dataType": "combat_context"
+            }
+          ],
+          "outputs": [],
+          "refs": [
+            {
+              "graph": "combat-detail",
+              "node": "state",
+              "relation": "initialState"
+            },
+            {
+              "graph": "combat-detail",
+              "node": "transition",
+              "relation": "transition"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "damage-state",
+          "kind": "data",
+          "from": {
+            "node": "damage",
+            "port": "damage"
+          },
+          "to": {
+            "node": "state",
+            "port": "damage"
+          },
+          "label": "Hasar canı etkiler"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "hp": {
+            "x": 50,
+            "y": 50
+          },
+          "damage": {
+            "x": 310,
+            "y": 50
+          },
+          "state": {
+            "x": 570,
+            "y": 50
+          },
+          "transition": {
+            "x": 50,
+            "y": 270
+          },
+          "asset": {
+            "x": 310,
+            "y": 270
+          },
+          "fsm": {
+            "x": 570,
+            "y": 270
+          }
+        }
+      }
+    }
+  ],
+  "crossEdges": [
+    {
+      "id": "combat-context",
+      "kind": "data",
+      "from": {
+        "graph": "root",
+        "node": "combat",
+        "port": "detail"
+      },
+      "to": {
+        "graph": "combat-detail",
+        "node": "fsm",
+        "port": "context"
+      },
+      "label": "Savaş sistemi bağlamı"
+    }
+  ]
+}

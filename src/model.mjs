@@ -88,6 +88,7 @@ export const TYPES={
     "#a4a4a4"
   ]
 };
+Object.assign(TYPES,{"vision":["Vizyon / tasarım ilkesi","#a99ad5"],"experience":["Oyuncu deneyimi","#c7a2d0"],"dynamic":["Dinamik","#83b4b6"],"asset":["Varlık / içerik","#9daf78"],"variable":["Ortak değişken","#8cb3cf"],"formula":["Formül","#8cb3cf"],"fsm":["Durum makinesi","#8d9dc8"],"transition":["Durum geçişi","#d1a2a0"],"session":["Oturum / yaşam döngüsü","#729bbf"],"interface":["Arayüz / etkileşim","#b59cce"],"technical":["Teknik sözleşme","#8e9caf"],"metric":["Metrik / ölçüm","#c98d85"],"invariant":["Değişmez kural","#c98d85"],"test":["Test senaryosu","#d08a9a"],"content":["İçerik üretimi","#9daf78"],"strategy":["Strateji / fayda","#cead72"],"hypothesis":["Hipotez","#c18cba"],"milestone":["Kilometre taşı","#b29ad8"],"subgraph":["Alt sistem","#64bdb0"]});
 export const REL={"flow":"Akış","data":"Veri","dependency":"Ön koşul","verification":"Doğrulama","influence":"Etki","feedback":"Geri besleme","tradeoff":"Ödünleşim"};
 export const STATES=["draft","ready","doing","done","blocked"];
 export function uid(){return globalThis.crypto?.randomUUID?.()||"n-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}
@@ -162,6 +163,7 @@ export const PARAMETER_TEMPLATES={
     "variables": {}
   }
 };
+Object.assign(PARAMETER_TEMPLATES,{"vision":{"genre":null,"audience":null,"pillars":[]},"experience":{"desiredExperience":null,"channel":null,"metric":null},"dynamic":{"emergentBehavior":null,"mechanisms":[]},"asset":{"category":null,"attributes":{},"assetPath":null},"variable":{"dataType":null,"unit":null,"initial":null,"min":null,"max":null,"scope":"project"},"formula":{"expression":null,"unit":null,"rounding":null},"fsm":{"initialState":null,"terminalStates":[]},"transition":{"trigger":null,"guard":null,"effects":[]},"session":{"entry":null,"exit":null,"persistence":null},"interface":{"screen":null,"interaction":null,"feedback":null},"technical":{"component":null,"files":[],"interfaces":[]},"metric":{"definition":null,"target":null,"measurement":null},"invariant":{"predicate":null,"violation":null},"test":{"given":[],"when":[],"then":[]},"content":{"distribution":null,"unlock":null},"strategy":{"actor":null,"payoffs":[],"information":[]},"hypothesis":{"claim":null,"evidence":[],"metric":null},"milestone":{"scope":null,"acceptance":[]},"subgraph":{}});
 export function node(type,id=uid(),title=TYPES[type][0]){return {id,type,title,status:"draft",description:"",rules:"",rationale:"",criteria:"",reference:"",parameters:JSON.parse(JSON.stringify(PARAMETER_TEMPLATES[type]||{})),inputs:[port("in")],outputs:[port("out")]};}
 
 export function blank(title="Yeni oyun tasarımı"){return {format:"efss.game-design",version:1,project:{title,description:""},nodes:[],edges:[],layout:{nodes:{}}};}
