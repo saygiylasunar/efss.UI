@@ -1,3 +1,25 @@
 # EFSS.UI
+ComfyUI estetiğinde, **çalıştırılmayan** semantik oyun tasarım grafiği. Oyun motoru, model yükleyici, Run veya UI'ya AI bağlantısı yoktur.
 
-Node tabanlı oyun tasarım editörü. Çalıştırma motoru değildir; oyun tasarımını sürümlü, taşınabilir JSON olarak ifade eder.
+## Kullanım
+Node.js 20+ ile:
+```sh
+npm test
+npm start
+```
+http://localhost:8080 adresini aç. Statik sunucu için Python 3 yüklü olmalı (alternatif: herhangi bir statik HTTP sunucusu). İlk açılışta örnek grafik gelir. Soldan düğüm ekle, portları sürükleyerek bağla, sağdan mantık ve parametreleri düzenle. Bir portun türünü değiştirmek/silmek için önce ona bağlı bağlantıları kaldır. JSON içe/dışa aktarım ve geçerli grafiğin yerel otomatik kaydı vardır. CDN'den sabit sürümlü LiteGraph.js 0.7.18 (MIT) yüklenir; çevrimdışı çalışma için bağımlılığı yerelleştirmek gerekir.
+
+Port satırı: `id | flow | any | Akış`. İlişki anahtarları: flow, data, dependency, verification, influence, feedback, tradeoff. Aynı ilişki türündeki portlar görsel olarak bağlanabilir, veri tipi uyumluluğu denetimde kontrol edilir. Bir giriş tek bağlantı alır; birleşim için ayrı girişler ekle. Düğüm menüsündeki LiteGraph kısayolları editör altyapısına aittir.
+
+## Oyun deposuna entegrasyon
+Dışa aktarılan dosyayı hedef oyunda `.efss/game-design.json` olarak sakla. `integration/AGENTS.md` içeriğini hedef projenin mevcut AGENTS.md dosyasına birleştir. AI, GitHub/MCP ile JSON'u okur; UI veya EFSS sunucusuna bağlanmaz. JSON tek semantik kaynak; layout yalnızca sunum içindir. `schema/game-design.schema.json` yapıyı, `src/model.mjs` çapraz ilişkileri doğrular. Eski CuvukGraph v1/v2 dosyaları içe alınabilir. Örnek parametreler oyun gereksinimi değildir.
+
+## Tasarım anayasası
+- Mekanik → dinamik → deneyim (MDA): kuralları, ortaya çıkan davranışı ve hedeflenen deneyimi ayrı düğümlerde ifade et.
+- Oyun teorisi: ajan, strateji, bilgi, fayda, maliyet, risk, ödünleşim ve karar koşullarını açıkla; tek oyunculu sistemlerde de karar/fayda mantığını kullan. Denge iddiaları kanıtlanmadıkça hipotezdir.
+- Psikoloji: özerklik, yetkinlik, ilişkililik, anlaşılır geri bildirim ve adil zorluk. Oyuncu davranışına dair varsayımları test edilebilir gerekçe ve kriterlere bağla.
+- Sistem tasarımı: kaynak üretimi/tüketimi, olasılıklar, sınırlamalar, geri besleme, başarısızlık ve toparlanma, ilerleme. Döngüyü parçalamadan değişiklik yap; akış döngüsü normal, ön koşul döngüsü hatadır.
+- Her kural için kaynak, gerekçe, parametre ve doğrulanabilir kabul koşulu yaz; belirsizleri taslak olarak işaretle.
+
+## Tipografi ve kaynak
+Türkçe UTF-8, Segoe UI/Arial fallback. Adobe Fonts web kit ID ve font ailesi ayarlanabilir; lisanslı font dosyaları depoya dahil edilmez. Kullanılan açık kaynak bileşen: https://github.com/jagenjo/litegraph.js (MIT, 0.7.18). ComfyUI görsel yaklaşımı ve CuvukVerse/tools/cuvukgraph v2 semantiği referans alınmıştır. ComfyUI kodu kopyalanmamıştır.
