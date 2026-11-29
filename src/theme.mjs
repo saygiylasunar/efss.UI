@@ -366,3 +366,36 @@ export function nodeStyle(type,override){return Object.hasOwn(COLORS,override)?C
 export function mixColor(a,b,amount){const rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));return '#'+rgb(a).map((v,i)=>Math.round(v*(1-amount)+rgb(b)[i]*amount).toString(16).padStart(2,'0')).join('');}
 export const LINK_COLORS={flow:'#83d3ff',data:'#49e4e1',dependency:'#ecb95c',verification:'#ae99f6',influence:'#f39ac9',feedback:'#aaf6d9',tradeoff:'#f48c84'};
 export const FONT_STACK='"Segoe UI",system-ui,Arial,sans-serif';
+
+export const GRADIENTS=[
+ {id:'aero',label:'Aero Glass',secondary:'ice'},
+ {id:'aurora',label:'Aurora',secondary:'emerald'},
+ {id:'ocean',label:'Liquid Ocean',secondary:'deep-ocean'},
+ {id:'prism',label:'Crystal Prism',secondary:'iris'},
+ {id:'nebula',label:'Midnight Nebula',secondary:'fuchsia'},
+ {id:'silk',label:'Silk / Satin',secondary:'silver'}
+];
+export const EFFECTS=[
+ {id:'shine',label:'Cam yansıması'},
+ {id:'glow',label:'Işıklı kenar'},
+ {id:'frost',label:'Buzlu kristal'},
+ {id:'bubble',label:'Su kabarcıkları'},
+ {id:'none',label:'Efektsiz'}
+];
+export function resolveAppearance(type,layout={}){
+ const primary=nodeStyle(type,layout.aeroColor),gradient=GRADIENTS.find(p=>p.id===layout.aeroGradient)||GRADIENTS[0],secondary=Object.hasOwn(COLORS,layout.aeroSecondary)?COLORS[layout.aeroSecondary]:COLORS[gradient.secondary],effect=EFFECTS.find(p=>p.id===layout.aeroEffect)||EFFECTS[0];
+ return {primary,secondary,gradient,effect};
+}
+// Shared stops for the canvas and swatch previews. Dark bases preserve title contrast.
+export function gradientSpec(a,b,id){
+ const c=(color,t,base='#0d1a2d')=>mixColor(base,color,t);
+ switch(id){
+ case 'aurora':return {angle:115,stops:[[0,c(a,.56)],[.34,c(a,.30)],[.65,c(b,.32)],[1,c(b,.56)]]};
+ case 'ocean':return {angle:180,stops:[[0,c(a,.54)],[.32,c(a,.33)],[.66,c(b,.23)],[1,c(b,.47)]]};
+ case 'prism':return {angle:120,stops:[[0,c(a,.48)],[.3,c(b,.56)],[.49,c(a,.18)],[.68,c(b,.25)],[1,c(a,.47)]]};
+ case 'nebula':return {angle:110,stops:[[0,c(a,.44)],[.45,c(a,.20)],[.72,c(b,.33)],[1,c(b,.48)]]};
+ case 'silk':return {angle:145,stops:[[0,c(a,.39)],[.48,c(b,.23)],[1,c(a,.32)]]};
+ default:return {angle:180,stops:[[0,c(a,.49)],[.47,c(a,.27)],[.49,c(b,.15)],[1,c(a,.40)]]};
+ }
+}
+export function gradientCSS(a,b,id){const {angle,stops}=gradientSpec(a,b,id);return 'linear-gradient('+angle+'deg,'+stops.map(([p,c])=>c+' '+p*100+'%').join(',')+')';}

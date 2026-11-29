@@ -37,3 +37,5 @@ Normal çalışma üçüncü taraf paket kurulumu gerektirmez. İsteğe bağlı 
 
 ## Dark Aero
 36 cam renk tonu altı aileye ayrılır. Her düğüm kendi türünün varsayılan tonunu alır; Özellikler > Düğüm rengi bölümünden istenen ton seçilebilir. Özel renk ID'si `layout.nodes[id].aeroColor` olarak saklanır, oyun semantiğini değiştirmez. Tema tamamen yerel CSS ve Canvas ile çalışır.
+
+Düğüm görünümünde ayrıca altı gradyen (Aero Glass, Aurora, Liquid Ocean, Crystal Prism, Midnight Nebula, Silk), isteğe bağlı ikinci renk ve beş efekt seçimi bulunur. `aeroGradient`, `aeroSecondary` ve `aeroEffect` alanları sadece düğümün layout verisinde saklanır. Eski dosyalar varsayılan görünümle açılır. Efektler statiktir; oyun mantığı veya çalışma motoru değildir.
