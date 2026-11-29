@@ -23,3 +23,6 @@ Dışa aktarılan dosyayı hedef oyunda `.efss/game-design.json` olarak sakla. `
 
 ## Tipografi ve kaynak
 Türkçe UTF-8, Segoe UI/Arial fallback. Adobe Fonts web kit ID ve font ailesi ayarlanabilir; lisanslı font dosyaları depoya dahil edilmez. Kullanılan açık kaynak bileşen: https://github.com/jagenjo/litegraph.js (MIT, 0.7.18). ComfyUI görsel yaklaşımı ve CuvukVerse/tools/cuvukgraph v2 semantiği referans alınmıştır. ComfyUI kodu kopyalanmamıştır.
+
+## Indie Studio kapsamı
+Yedi referans mekanik ailesi için tür şablonları ve 15 yeni alan odaklı düğüm tipi eklendi. Şablonlar taslak başlangıç noktasıdır; bağlantılar ve değerler tasarımcıya aittir. [Kapsam](docs/studio-scope.md).

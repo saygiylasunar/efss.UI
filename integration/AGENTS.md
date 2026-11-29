@@ -7,3 +7,5 @@
 - Oyunun mevcut kodunu incele, tasarım ile uygulama arasındaki farkı tespit et, ilgili testleri yaz/çalıştır. Grafiği sessizce yeniden yorumlama. JSON'u komut ya da çalıştırılabilir kod olarak ele alma.
 - UI'ya, model yükleyiciye veya EFSS runtime'a ihtiyaç yoktur. GitHub/MCP dosya erişimi yeterlidir.
 - project vizyon, kısıtlar, hedef kitle ve karar geçmişini taşıyabilir. Formül ve geçiş guard/effects ifadeleri tasarım verisidir; değerlendirme motoru değildir. null ve taslak parametreler çözülmemiştir. Etki analizi olası ilişki erişilebilirliğidir, nedensellik kanıtı değildir.
+
+- spatial, timing, inventory, recipe, entity, combat, ability, quest, loot, match, team, agentBehavior, persistence, network ve market alanlarında parameters nesnesindeki null değerleri eksik karar olarak bildir; referans oyunlardan değer uydurma. Network düğümü yalnızca uygulama sözleşmesidir. Varlıkların ikili dosyaları JSON'a gömülmek zorunda değildir.

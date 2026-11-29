@@ -1,5 +1,6 @@
 import {TYPES,REL,STATES,uid,node,blank,validate,migrate,example,decisionExample} from './model.mjs';
 import {upgrade,fresh,graphRecord,localGraph,validateDocument,impact,ecosystemExample} from './ecosystem.mjs';
+import {PROFILES,profileExample} from './profiles.mjs';
 const $=id=>document.getElementById(id),clone=o=>JSON.parse(JSON.stringify(o)),KEY='efss.ui.graph.v1';
 const status=s=>$('status').textContent=s;
 const make=(tag,text,parent)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;};
@@ -59,5 +60,7 @@ $('export').onclick=()=>{const v=report();if(v.errors.length){status('Önce yap�
 function applyFont(){const kit=$('kit').value.trim(),font=$('font').value.trim();if(kit&&!/^[a-z0-9]{5,12}$/i.test(kit)){status('Geçersiz Adobe kit ID.');return;}if(font&&!/^[a-zA-Z0-9 _-]{1,100}$/.test(font)){status('Geçersiz font ailesi.');return;}document.getElementById('adobeKit')?.remove();if(kit){const link=make('link');link.id='adobeKit';link.rel='stylesheet';link.href='https://use.typekit.net/'+kit+'.css';document.head.append(link);}const stack=(font?'"'+font+'",':'')+'"Segoe UI",Arial,sans-serif';document.documentElement.style.setProperty('--font',stack);canvas.title_text_font='bold 14px '+stack;canvas.inner_text_font='12px '+stack;document.fonts?.ready.then(()=>canvas.setDirty(true,true));try{localStorage.setItem('efss.font',JSON.stringify({kit,font}));}catch{}status('Font ayarı güncellendi.');}
 $('applyFont').onclick=applyFont;try{const f=JSON.parse(localStorage.getItem('efss.font')||'{}');$('kit').value=f.kit||'';$('font').value=f.font||'';if(f.kit||f.font)applyFont();}catch{}
 const resize=()=>{const r=$('canvasWrap').getBoundingClientRect();canvas.resize(Math.max(1,Math.floor(r.width)),Math.max(1,Math.floor(r.height)));};new ResizeObserver(resize).observe($('canvasWrap'));resize();
+for(const p of PROFILES){const o=make('option',p.title,$('profileSelect'));o.value=p.id;}
+$('profileSelect').onchange=()=>{const id=$('profileSelect').value;if(id&&confirm('Mevcut grafik yerine tür şablonu açılsın mı?')){try{openDocument(profileExample(id));status('Taslak şablon açıldı; kuralları ve bağlantıları tanımla.');}catch(e){status(e.message);}}$('profileSelect').value='';};
 try{const saved=localStorage.getItem(KEY);openDocument(saved?JSON.parse(saved):ecosystemExample());status('Hazır · JSON tasarım editörü');}catch(e){openDocument(ecosystemExample());status('Yerel grafik açılamadı: '+e.message);}
 let last='';setInterval(()=>{try{const g=snapshotDocument(),s=JSON.stringify(g);if(s!==last&&!validateDocument(g).errors.length){localStorage.setItem(KEY,s);last=s;}dirty=false;}catch(e){status('Yerel kayıt hatası: '+e.message);}},1500);

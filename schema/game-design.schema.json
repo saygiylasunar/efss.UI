@@ -143,7 +143,22 @@
             "strategy",
             "hypothesis",
             "milestone",
-            "subgraph"
+            "subgraph",
+            "spatial",
+            "timing",
+            "inventory",
+            "recipe",
+            "entity",
+            "combat",
+            "ability",
+            "quest",
+            "loot",
+            "match",
+            "team",
+            "agentBehavior",
+            "persistence",
+            "network",
+            "market"
           ]
         },
         "title": {
