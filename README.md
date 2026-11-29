@@ -34,3 +34,6 @@ Hazırlık kontrolü kaynak sınırları, sayısal olasılık tabloları, formü
 
 ## Tarayıcı testi
 Normal çalışma üçüncü taraf paket kurulumu gerektirmez. İsteğe bağlı tarayıcı testi: `npm install --no-save --package-lock=false playwright@1.65.1`, `npx playwright install chromium`, `npm run test:browser`. Test örneği açar, grafik değiştirir, yedi türü ve baraj örneğini yükler, JSON dışa/içe aktarımını ve düğüm eklemeyi denetler. GitHub Actions iş akışı push ve PR'da aynı testleri çalıştırır.
+
+## Dark Aero
+36 cam renk tonu altı aileye ayrılır. Her düğüm kendi türünün varsayılan tonunu alır; Özellikler > Düğüm rengi bölümünden istenen ton seçilebilir. Özel renk ID'si `layout.nodes[id].aeroColor` olarak saklanır, oyun semantiğini değiştirmez. Tema tamamen yerel CSS ve Canvas ile çalışır.
