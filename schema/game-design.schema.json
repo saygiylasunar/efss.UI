@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EFSS game design v1",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "project",
+    "nodes",
+    "edges",
+    "layout"
+  ],
+  "properties": {
+    "format": {
+      "const": "efss.game-design"
+    },
+    "version": {
+      "const": 1
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "port": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "dataType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "flow",
+            "data",
+            "dependency",
+            "verification",
+            "influence",
+            "feedback",
+            "tradeoff"
+          ]
+        },
+        "dataType": {
+          "type": "string"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "description",
+        "rules",
+        "rationale",
+        "criteria",
+        "reference",
+        "parameters",
+        "inputs",
+        "outputs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "mechanic",
+            "system",
+            "input",
+            "output",
+            "task",
+            "acceptance",
+            "goal",
+            "player",
+            "state",
+            "action",
+            "decision",
+            "condition",
+            "event",
+            "resource",
+            "reward",
+            "progression",
+            "feedback",
+            "motivation",
+            "balance",
+            "loop",
+            "risk",
+            "note"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "ready",
+            "doing",
+            "done",
+            "blocked"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "criteria": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "node",
+        "port"
+      ],
+      "properties": {
+        "node": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "from",
+        "to",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "flow",
+            "data",
+            "dependency",
+            "verification",
+            "influence",
+            "feedback",
+            "tradeoff"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "format": "efss.game-design",
+  "version": 1,
+  "project": {
+    "title": "Örnek: macera döngüsü",
+    "description": "Örnek, onaylanmış oyun dengesi değildir."
+  },
+  "nodes": [
+    {
+      "id": "adventure",
+      "type": "mechanic",
+      "title": "Macera",
+      "status": "draft",
+      "description": "",
+      "rules": "Yeni karşılaşmayı başlat.",
+      "rationale": "",
+      "criteria": "",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-4",
+          "label": "Geri besleme",
+          "kind": "feedback",
+          "dataType": "any"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out-0",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "encounter",
+      "type": "event",
+      "title": "Karşılaşma",
+      "status": "draft",
+      "description": "",
+      "rules": "Olay türünü seç.",
+      "rationale": "",
+      "criteria": "",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-0",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out-1",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "type": "system",
+      "title": "Savaş",
+      "status": "draft",
+      "description": "",
+      "rules": "Sonucu HP, ATK ve DEF ile belirle.",
+      "rationale": "",
+      "criteria": "",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-1",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out-2",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "reward",
+      "type": "reward",
+      "title": "Ödül",
+      "status": "draft",
+      "description": "",
+      "rules": "Sonuca göre XP ve altın ver.",
+      "rationale": "Ödül, kazanım ile harcanan çaba arasında anlaşılır ilişki kurar.",
+      "criteria": "",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-2",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out-3",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "type": "progression",
+      "title": "Gelişim",
+      "status": "draft",
+      "description": "",
+      "rules": "XP ve ekipmanı ilerlemeye dönüştür.",
+      "rationale": "",
+      "criteria": "",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-3",
+          "label": "Akış",
+          "kind": "flow",
+          "dataType": "any"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out-4",
+          "label": "Geri besleme",
+          "kind": "feedback",
+          "dataType": "any"
+        },
+        {
+          "id": "out-5",
+          "label": "Etki",
+          "kind": "influence",
+          "dataType": "any"
+        },
+        {
+          "id": "out-6",
+          "label": "Doğrulama",
+          "kind": "verification",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "id": "motivation",
+      "type": "motivation",
+      "title": "Yetkinlik hissi",
+      "status": "draft",
+      "description": "",
+      "rules": "İlerlemeyi oyuncuya anlaşılır göster.",
+      "rationale": "Yetkinlik algısını destekleme hipotezi; oyuncu testi gerekir.",
+      "criteria": "",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-5",
+          "label": "Etki",
+          "kind": "influence",
+          "dataType": "any"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "test",
+      "type": "acceptance",
+      "title": "Döngü testi",
+      "status": "draft",
+      "description": "",
+      "rules": "",
+      "rationale": "",
+      "criteria": "Ödül gelişimi etkiler ve yeni macera başlayabilir.",
+      "reference": "",
+      "parameters": {},
+      "inputs": [
+        {
+          "id": "in-6",
+          "label": "Doğrulama",
+          "kind": "verification",
+          "dataType": "any"
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "kind": "flow",
+      "from": {
+        "node": "adventure",
+        "port": "out-0"
+      },
+      "to": {
+        "node": "encounter",
+        "port": "in-0"
+      },
+      "label": ""
+    },
+    {
+      "id": "e1",
+      "kind": "flow",
+      "from": {
+        "node": "encounter",
+        "port": "out-1"
+      },
+      "to": {
+        "node": "combat",
+        "port": "in-1"
+      },
+      "label": ""
+    },
+    {
+      "id": "e2",
+      "kind": "flow",
+      "from": {
+        "node": "combat",
+        "port": "out-2"
+      },
+      "to": {
+        "node": "reward",
+        "port": "in-2"
+      },
+      "label": ""
+    },
+    {
+      "id": "e3",
+      "kind": "flow",
+      "from": {
+        "node": "reward",
+        "port": "out-3"
+      },
+      "to": {
+        "node": "growth",
+        "port": "in-3"
+      },
+      "label": ""
+    },
+    {
+      "id": "e4",
+      "kind": "feedback",
+      "from": {
+        "node": "growth",
+        "port": "out-4"
+      },
+      "to": {
+        "node": "adventure",
+        "port": "in-4"
+      },
+      "label": ""
+    },
+    {
+      "id": "e5",
+      "kind": "influence",
+      "from": {
+        "node": "growth",
+        "port": "out-5"
+      },
+      "to": {
+        "node": "motivation",
+        "port": "in-5"
+      },
+      "label": ""
+    },
+    {
+      "id": "e6",
+      "kind": "verification",
+      "from": {
+        "node": "growth",
+        "port": "out-6"
+      },
+      "to": {
+        "node": "test",
+        "port": "in-6"
+      },
+      "label": ""
+    }
+  ],
+  "layout": {
+    "nodes": {
+      "adventure": {
+        "x": 50,
+        "y": 70
+      },
+      "encounter": {
+        "x": 300,
+        "y": 70
+      },
+      "combat": {
+        "x": 550,
+        "y": 70
+      },
+      "reward": {
+        "x": 800,
+        "y": 70
+      },
+      "growth": {
+        "x": 50,
+        "y": 300
+      },
+      "motivation": {
+        "x": 300,
+        "y": 300
+      },
+      "test": {
+        "x": 550,
+        "y": 300
+      }
+    }
+  }
+}

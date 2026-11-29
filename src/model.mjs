@@ -1,0 +1,145 @@
+export const TYPES={
+  "mechanic": [
+    "Mekanik",
+    "#8498dc"
+  ],
+  "system": [
+    "Sistem",
+    "#64bdb0"
+  ],
+  "input": [
+    "Girdi",
+    "#6caecb"
+  ],
+  "output": [
+    "Çıktı",
+    "#d9b26d"
+  ],
+  "task": [
+    "Görev",
+    "#b29ad8"
+  ],
+  "acceptance": [
+    "Kabul kriteri",
+    "#d08a9a"
+  ],
+  "goal": [
+    "Hedef",
+    "#8eaec8"
+  ],
+  "player": [
+    "Oyuncu / ajan",
+    "#83b1d7"
+  ],
+  "state": [
+    "Durum",
+    "#9fa9c0"
+  ],
+  "action": [
+    "Eylem / strateji",
+    "#8cc6b3"
+  ],
+  "decision": [
+    "Karar",
+    "#d7b270"
+  ],
+  "condition": [
+    "Koşul",
+    "#d1a2a0"
+  ],
+  "event": [
+    "Olay / olasılık",
+    "#bba5db"
+  ],
+  "resource": [
+    "Kaynak / ekonomi",
+    "#d7ba82"
+  ],
+  "reward": [
+    "Ödül / fayda",
+    "#b9cf83"
+  ],
+  "progression": [
+    "İlerleme",
+    "#77bba6"
+  ],
+  "feedback": [
+    "Geri bildirim",
+    "#8ca6da"
+  ],
+  "motivation": [
+    "Motivasyon / psikoloji",
+    "#cd9fca"
+  ],
+  "balance": [
+    "Denge / kısıt",
+    "#b1b6c4"
+  ],
+  "loop": [
+    "Döngü",
+    "#79c3bf"
+  ],
+  "risk": [
+    "Risk / bedel",
+    "#d78f83"
+  ],
+  "note": [
+    "Not",
+    "#a4a4a4"
+  ]
+};
+export const REL={"flow":"Akış","data":"Veri","dependency":"Ön koşul","verification":"Doğrulama","influence":"Etki","feedback":"Geri besleme","tradeoff":"Ödünleşim"};
+export const STATES=["draft","ready","doing","done","blocked"];
+export function uid(){return globalThis.crypto?.randomUUID?.()||"n-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}
+
+export function port(id,kind="flow",dataType="any",label=id){return {id,label,kind,dataType};}
+
+export function node(type,id=uid(),title=TYPES[type][0]){return {id,type,title,status:"draft",description:"",rules:"",rationale:"",criteria:"",reference:"",parameters:{},inputs:[port("in")],outputs:[port("out")]};}
+
+export function blank(title="Yeni oyun tasarımı"){return {format:"efss.game-design",version:1,project:{title,description:""},nodes:[],edges:[],layout:{nodes:{}}};}
+
+export function validate(g){
+ const errors=[],warnings=[],fail=s=>errors.push(s),warn=s=>warnings.push(s);
+ const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x),str=x=>typeof x==="string",id=x=>str(x)&&/^[a-zA-Z0-9_.:-]{1,128}$/.test(x);
+ if(!obj(g)||g.format!=="efss.game-design"||g.version!==1||!Array.isArray(g.nodes)||!Array.isArray(g.edges)||!obj(g.project)||!str(g.project.title)||!obj(g.layout)||!obj(g.layout.nodes))return {errors:["EFSS v1 şeması geçersiz."],warnings};
+ if(g.nodes.length>1000||g.edges.length>5000)return {errors:["Grafik boyutu sınırı aşıldı."],warnings};
+ const ns=new Map(),es=new Set(),used=new Set(),targets=new Set(),degree=new Map(),deps=new Map();
+ for(const n of g.nodes){
+  if(!obj(n)||!id(n.id)||ns.has(n.id)||!Object.hasOwn(TYPES,n.type)||!str(n.title)||!n.title.trim()||!STATES.includes(n.status)||!obj(n.parameters)||["description","rules","rationale","criteria","reference"].some(k=>!str(n[k]))){fail("Geçersiz düğüm: "+(n?.id??"?"));continue;}
+  ns.set(n.id,n);degree.set(n.id,0);deps.set(n.id,[]);
+  for(const d of ["inputs","outputs"]){const seen=new Set();if(!Array.isArray(n[d])||n[d].length>64){fail(n.id+": port listesi");continue;}for(const p of n[d]){if(!obj(p)||!id(p.id)||seen.has(p.id)||!str(p.label)||!Object.hasOwn(REL,p.kind)||!str(p.dataType)||!p.dataType.trim())fail(n.id+": geçersiz port");else seen.add(p.id);}}
+  const xy=g.layout.nodes[n.id];if(!obj(xy)||!Number.isFinite(xy.x)||!Number.isFinite(xy.y)||Math.abs(xy.x)>100000||Math.abs(xy.y)>100000)fail(n.id+": konum geçersiz.");
+  if(n.type==="acceptance"&&!n.criteria.trim())warn(n.title+": kabul kriteri boş.");
+  if(["decision","risk","motivation","balance","reward"].includes(n.type)&&!n.rationale.trim())warn(n.title+": tasarım gerekçesi eksik.");
+ }
+ for(const e of g.edges){
+  if(!obj(e)||!id(e.id)||es.has(e.id)||!obj(e.from)||!obj(e.to)||!Object.hasOwn(REL,e.kind)||!str(e.label)){fail("Geçersiz bağlantı.");continue;}es.add(e.id);
+  const a=ns.get(e.from.node),b=ns.get(e.to.node),p=Array.isArray(a?.outputs)&&a.outputs.find(x=>x?.id===e.from.port),q=Array.isArray(b?.inputs)&&b.inputs.find(x=>x?.id===e.to.port);
+  if(!p||!q||p.kind!==e.kind||q.kind!==e.kind||!(p.dataType===q.dataType||p.dataType==="any"||q.dataType==="any")){fail(e.id+": port/tür uyuşmazlığı.");continue;}
+  const sig=JSON.stringify([e.from,e.to]),t=JSON.stringify(e.to);if(used.has(sig)||targets.has(t))fail(e.id+": yinelenen bağlantı veya dolu giriş.");used.add(sig);targets.add(t);
+  if(e.kind==="verification"&&b.type!=="acceptance")fail(e.id+": doğrulama hedefi kabul kriteri olmalı.");
+  if(e.kind==="dependency")deps.get(a.id).push(b.id);
+  degree.set(a.id,degree.get(a.id)+1);degree.set(b.id,degree.get(b.id)+1);
+ }
+ const state=new Map();function visit(k){if(state.get(k)===1){fail("Ön koşul döngüsü: "+k);return;}if(state.get(k)===2)return;state.set(k,1);for(const x of deps.get(k))visit(x);state.set(k,2);}for(const k of ns.keys())visit(k);
+ for(const [k,n] of ns){if(!degree.get(k)&&n.type!=="note")warn(n.title+": bağlantısız.");if(n.type==="task"&&!n.criteria.trim()&&!g.edges.some(e=>e?.kind==="verification"&&e.from?.node===k))warn(n.title+": kabul koşulu yok.");}
+ return {errors,warnings};
+}
+
+export function migrate(old){
+ if(old?.format==="efss.game-design")return old;
+ if(![1,2].includes(old?.version)||!Array.isArray(old.nodes)||!Array.isArray(old.edges))throw Error("Desteklenmeyen şema.");
+ const g=blank("ÇuvukGraph aktarımı"),map=new Map();
+ for(const v of old.nodes){const n=node(v.type,v.id,v.title);Object.assign(n,{status:v.status||"draft",parameters:{legacy:v.parameters||""},reference:v.reference||"",rules:v.rules||"",criteria:v.criteria||"",inputs:(v.inputs||[]).map(x=>port(x,"data")),outputs:(v.outputs||[]).map(x=>port(x,"data"))});map.set(n.id,n);g.nodes.push(n);g.layout.nodes[n.id]={x:v.x,y:v.y};}
+ for(const [i,e] of old.edges.entries()){const a=map.get(e.source),b=map.get(e.target),k=e.kind||"flow";if(!a||!b)throw Error("Eski bağlantı ucu bulunamadı.");let p=e.sourcePort,q=e.targetPort;if(k!=="data"){p="out-"+i;q="in-"+i;a.outputs.push(port(p,k,"any",REL[k]));b.inputs.push(port(q,k,"any",REL[k]));}g.edges.push({id:e.id,kind:k,from:{node:a.id,port:p},to:{node:b.id,port:q},label:e.label||""});}
+ return g;
+}
+
+export function example(){
+ const g=blank("Örnek: macera döngüsü");g.project.description="Örnek, onaylanmış oyun dengesi değildir.";
+ const specs=[["adventure","mechanic","Macera","Yeni karşılaşmayı başlat."],["encounter","event","Karşılaşma","Olay türünü seç."],["combat","system","Savaş","Sonucu HP, ATK ve DEF ile belirle."],["reward","reward","Ödül","Sonuca göre XP ve altın ver."],["growth","progression","Gelişim","XP ve ekipmanı ilerlemeye dönüştür."],["motivation","motivation","Yetkinlik hissi","İlerlemeyi oyuncuya anlaşılır göster."],["test","acceptance","Döngü testi",""]];
+ for(const [i,[id,type,title,rules]] of specs.entries()){const n=node(type,id,title);n.rules=rules;n.inputs=[];n.outputs=[];if(id==="test")n.criteria="Ödül gelişimi etkiler ve yeni macera başlayabilir.";if(id==="reward")n.rationale="Ödül, kazanım ile harcanan çaba arasında anlaşılır ilişki kurar.";if(id==="motivation")n.rationale="Yetkinlik algısını destekleme hipotezi; oyuncu testi gerekir.";g.nodes.push(n);g.layout.nodes[id]={x:50+(i%4)*250,y:70+Math.floor(i/4)*230};}
+ const links=[["adventure","encounter","flow"],["encounter","combat","flow"],["combat","reward","flow"],["reward","growth","flow"],["growth","adventure","feedback"],["growth","motivation","influence"],["growth","test","verification"]];
+ for(const [i,[a,b,k]] of links.entries()){const p="out-"+i,q="in-"+i;g.nodes.find(n=>n.id===a).outputs.push(port(p,k,"any",REL[k]));g.nodes.find(n=>n.id===b).inputs.push(port(q,k,"any",REL[k]));g.edges.push({id:"e"+i,kind:k,from:{node:a,port:p},to:{node:b,port:q},label:""});}
+ return g;
+}
