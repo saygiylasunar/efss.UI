@@ -26,3 +26,6 @@ Türkçe UTF-8, Segoe UI/Arial fallback. Adobe Fonts web kit ID ve font ailesi a
 
 ## Indie Studio kapsamı
 Yedi referans mekanik ailesi için tür şablonları ve 15 yeni alan odaklı düğüm tipi eklendi. Şablonlar taslak başlangıç noktasıdır; örnek bağlantılar ve değerler tasarımcı tarafından uyarlanmalıdır. [Kapsam](docs/studio-scope.md).
+
+## Geliştirme öncesi denetim
+`npm run validate -- game-design.json` yapıyı denetler; `--ready` ile açık tasarım kararlarını ve eksik kabul ölçütlerini de hata çıkış koduna dönüştürür. UI'daki **Geliştirmeye hazır mı?** düğmesi açık alanları listeler; tıklayarak ilgili düğüme geçilir. Bu kontrol bir oyunun dengeli veya hatasız olduğunu kanıtlamaz. Çapraz grafik bağlantıları, boş alandaki port seçim formundan kurulabilir. Taslak belgeler yapısal olarak geçerliyse dışa aktarılabilir.

@@ -185,7 +185,7 @@ export function validate(g){
   if(["decision","risk","motivation","balance","reward"].includes(n.type)&&!n.rationale.trim())warn(n.title+": tasarım gerekçesi eksik.");
  }
  for(const e of g.edges){
-  if(!obj(e)||!id(e.id)||es.has(e.id)||!obj(e.from)||!obj(e.to)||!Object.hasOwn(REL,e.kind)||!str(e.label)){fail("Geçersiz bağlantı.");continue;}es.add(e.id);
+  if(!obj(e)||!id(e.id)||es.has(e.id)||!obj(e.from)||!obj(e.to)||!Object.hasOwn(REL,e.kind)||!str(e.label)||(e.semantics!==undefined&&!obj(e.semantics))){fail("Geçersiz bağlantı.");continue;}es.add(e.id);
   const a=ns.get(e.from.node),b=ns.get(e.to.node),p=Array.isArray(a?.outputs)&&a.outputs.find(x=>x?.id===e.from.port),q=Array.isArray(b?.inputs)&&b.inputs.find(x=>x?.id===e.to.port);
   if(!p||!q||a.id===b.id||p.kind!==e.kind||q.kind!==e.kind||!(p.dataType===q.dataType||p.dataType==="any"||q.dataType==="any")){fail(e.id+": port/tür uyuşmazlığı.");continue;}
   const sig=JSON.stringify([e.from,e.to]),t=JSON.stringify(e.to);if(used.has(sig)||targets.has(t))fail(e.id+": yinelenen bağlantı veya dolu giriş.");used.add(sig);targets.add(t);

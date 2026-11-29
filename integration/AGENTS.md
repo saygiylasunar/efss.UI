@@ -9,3 +9,5 @@
 - project vizyon, kısıtlar, hedef kitle ve karar geçmişini taşıyabilir. Formül ve geçiş guard/effects ifadeleri tasarım verisidir; değerlendirme motoru değildir. null ve taslak parametreler çözülmemiştir. Etki analizi olası ilişki erişilebilirliğidir, nedensellik kanıtı değildir.
 
 - spatial, timing, inventory, recipe, entity, combat, ability, quest, loot, match, team, agentBehavior, persistence, network ve market alanlarında parameters nesnesindeki null değerleri eksik karar olarak bildir; referans oyunlardan değer uydurma. Network düğümü yalnızca uygulama sözleşmesidir. Varlıkların ikili dosyaları JSON'a gömülmek zorunda değildir.
+
+- Yapısal doğrulama ile geliştirmeye hazır olmayı ayrı değerlendir. EFSS.UI deposundaki `npm run validate -- <dosya> --ready` yardımcı denetimdir. Taslak JSON geçerli olabilir; eksik parametreyi onaylı değer gibi ele alma.

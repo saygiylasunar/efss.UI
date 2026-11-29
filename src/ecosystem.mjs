@@ -29,7 +29,7 @@ export function validateDocument(doc){
   for(const e of g.edges){if(e?.kind==='dependency'&&ds.has(key(g.id,e.from?.node))&&ds.has(key(g.id,e.to?.node)))ds.get(key(g.id,e.from.node)).push(key(g.id,e.to.node));}
  }
  for(const e of doc.crossEdges){
-  if(!obj(e)||!validId(e.id)||edgeIds.has(e.id)||!obj(e.from)||!obj(e.to)||e.from.graph===e.to.graph||!Object.hasOwn(REL,e.kind)||typeof e.label!=='string'){fail('Geçersiz sistemler arası bağlantı.');continue;}edgeIds.add(e.id);
+  if(!obj(e)||!validId(e.id)||edgeIds.has(e.id)||!obj(e.from)||!obj(e.to)||e.from.graph===e.to.graph||!Object.hasOwn(REL,e.kind)||typeof e.label!=='string'||(e.semantics!==undefined&&!obj(e.semantics))){fail('Geçersiz sistemler arası bağlantı.');continue;}edgeIds.add(e.id);
   const a=ns.get(key(e.from.graph,e.from.node)),b=ns.get(key(e.to.graph,e.to.node)),p=Array.isArray(a?.outputs)&&a.outputs.find(x=>x?.id===e.from.port),q=Array.isArray(b?.inputs)&&b.inputs.find(x=>x?.id===e.to.port),t=target(e.to.graph,e.to.node,e.to.port);
   if(!p||!q||p.kind!==e.kind||q.kind!==e.kind||!(p.dataType===q.dataType||p.dataType==='any'||q.dataType==='any')||occupied.has(t)||(e.kind==='verification'&&b.type!=='acceptance')){fail(e.id+': geçersiz veya dolu sistemler arası port.');continue;}occupied.add(t);
   if(e.kind==='dependency')ds.get(key(e.from.graph,e.from.node)).push(key(e.to.graph,e.to.node));
@@ -52,4 +52,19 @@ export function ecosystemExample(){
  for(const [i,[id,type,title]] of [['hp','variable','Can'],['damage','formula','Hasar formülü'],['state','state','Savaş durumu'],['transition','transition','Savaş sonucu'],['asset','asset','Düşman varlığı'],['fsm','fsm','Savaş durum makinesi'],['resolved','state','Savaş tamamlandı'],['attack','variable','Saldırı gücü'],['defense','variable','Savunma gücü']].entries()){const n=node(type,id,title);n.inputs=[];n.outputs=[];sub.nodes.push(n);sub.layout.nodes[id]={x:50+(i%3)*260,y:50+Math.floor(i/3)*220};}
  const find=id=>sub.nodes.find(n=>n.id===id);find('hp').parameters={dataType:'integer',unit:'HP',initial:null,min:0,max:null,scope:'project'};find('damage').parameters={expression:{op:'max',args:[0,{op:'subtract',args:[{ref:'attack'},{ref:'defense'}]}]},unit:'HP',rounding:null};find('damage').refs=['attack','defense','hp'].map(node=>({graph:'combat-detail',node,relation:'uses'}));find('attack').parameters={dataType:'integer',unit:'ATK',initial:null,min:0,max:null,scope:'project'};find('defense').parameters={dataType:'integer',unit:'DEF',initial:null,min:0,max:null,scope:'project'};find('state').refs=[{graph:'combat-detail',node:'asset',relation:'uses'}];find('transition').refs=[{graph:'combat-detail',node:'state',relation:'from'},{graph:'combat-detail',node:'resolved',relation:'to'}];find('transition').parameters={trigger:'combatResolved',guard:null,effects:[]};find('fsm').refs=[{graph:'combat-detail',node:'state',relation:'initialState'},{graph:'combat-detail',node:'transition',relation:'transition'},{graph:'combat-detail',node:'resolved',relation:'terminalState'}];find('damage').outputs.push(port('damage','data','hp_delta','Hasar'));find('state').inputs.push(port('damage','data','hp_delta','Hasar'));sub.edges.push({id:'damage-state',kind:'data',from:{node:'damage',port:'damage'},to:{node:'state',port:'damage'},label:'Hasar canı etkiler'});
  combat.outputs.push(port('detail','data','combat_context','Savaş bağlamı'));find('fsm').inputs.push(port('context','data','combat_context','Bağlam'));doc.graphs.push(graphRecord(sub,'combat-detail','Savaş ayrıntıları',{graph:'root',node:'combat'}));doc.crossEdges.push({id:'combat-context',kind:'data',from:{graph:'root',node:'combat',port:'detail'},to:{graph:'combat-detail',node:'fsm',port:'context'},label:'Savaş sistemi bağlamı'});return doc;
+}
+
+export function replaceActiveGraph(doc,graphId,local){
+ const next=copy(doc),g=next.graphs.find(x=>x.id===graphId);if(!g)throw Error('Grafik bulunamadı.');
+ const previous=g.layout||{};g.nodes=copy(local.nodes);g.edges=copy(local.edges);g.layout={...previous,...copy(local.layout)};next.project=copy(local.project);return next;
+}
+export function availableCrossPorts(doc,side){
+ const result=[];for(const g of doc.graphs)for(const n of g.nodes)for(const p of n[side==='from'?'outputs':'inputs']||[])result.push({graph:g.id,node:n.id,port:p.id,kind:p.kind,dataType:p.dataType,label:g.title+' / '+n.title+' / '+p.label});
+ return result;
+}
+export function connectCross(doc,from,to,id,label=''){
+ const next=copy(doc),a=availableCrossPorts(next,'from').find(p=>p.graph===from.graph&&p.node===from.node&&p.port===from.port),b=availableCrossPorts(next,'to').find(p=>p.graph===to.graph&&p.node===to.node&&p.port===to.port);
+ if(!a||!b||a.graph===b.graph||a.kind!==b.kind||!(a.dataType===b.dataType||a.dataType==='any'||b.dataType==='any'))throw Error('Uyumsuz çapraz portlar.');
+ const endpoint=p=>({graph:p.graph,node:p.node,port:p.port});next.crossEdges.push({id,kind:a.kind,from:endpoint(a),to:endpoint(b),label});
+ const v=validateDocument(next);if(v.errors.length)throw Error(v.errors.join(' · '));return next;
 }
