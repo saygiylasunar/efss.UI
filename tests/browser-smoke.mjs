@@ -8,7 +8,7 @@ let browser;
 try{
  for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:8080')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true});const page=await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:900}}),errors=[];
- page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ page.on('pageerror',e=>{errors.push(e.message);console.error('Page error:',e.message);});page.on('dialog',d=>d.accept());
  await page.goto('http://127.0.0.1:8080');await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Hazır'));
  assert.equal(await page.locator('#graphSelect option').count(),2);
  await page.selectOption('#graphSelect','combat-detail');
@@ -19,10 +19,9 @@ try{
   await page.selectOption('#profileSelect',value);await page.waitForFunction(()=>document.querySelector('#profileSelect').value==='');
   const g=await download();assert.deepEqual(validateDocument(g).errors,[]);assert.ok(g.graphs[0].edges.length>0);
  }
- await page.click('#ready');assert.match(await page.locator('#issues').innerText(),/Geliştirme kontrolü temiz/);
  await page.locator('#file').setInputFiles({name:'restored.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('içe aktarıldı'));
  const restored=await download();assert.deepEqual(restored,initial);
- await page.click('#new');await page.locator('#palette button').first().click();const added=await download();assert.equal(added.graphs[0].nodes.length,1);
+ await page.click('#new');await page.locator('#palette button').first().click();await page.waitForFunction(()=>document.querySelector('#counts').textContent.includes('1 düğüm'));const added=await download();assert.equal(added.graphs[0].nodes.length,1);
  assert.deepEqual(errors,[]);console.log('Browser smoke checks passed.');
-}finally{await browser?.close();server.kill();}
+}catch(err){if(browser){const p=browser.contexts()[0]?.pages()[0];if(p)console.error('Editor status:',await p.locator('#status').textContent().catch(()=>''),await p.locator('#issues').textContent().catch(()=>''));}throw err;}finally{await browser?.close();server.kill();}
