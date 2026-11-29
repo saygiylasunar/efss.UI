@@ -969,6 +969,23 @@
               "kind": "data",
               "dataType": "hp_delta"
             }
+          ],
+          "refs": [
+            {
+              "graph": "combat-detail",
+              "node": "attack",
+              "relation": "uses"
+            },
+            {
+              "graph": "combat-detail",
+              "node": "defense",
+              "relation": "uses"
+            },
+            {
+              "graph": "combat-detail",
+              "node": "hp",
+              "relation": "uses"
+            }
           ]
         },
         {
@@ -992,7 +1009,14 @@
               "dataType": "hp_delta"
             }
           ],
-          "outputs": []
+          "outputs": [],
+          "refs": [
+            {
+              "graph": "combat-detail",
+              "node": "asset",
+              "relation": "uses"
+            }
+          ]
         },
         {
           "id": "transition",
@@ -1005,7 +1029,7 @@
           "criteria": "",
           "reference": "",
           "parameters": {
-            "trigger": null,
+            "trigger": "combatResolved",
             "guard": null,
             "effects": []
           },
@@ -1016,6 +1040,11 @@
               "graph": "combat-detail",
               "node": "state",
               "relation": "from"
+            },
+            {
+              "graph": "combat-detail",
+              "node": "resolved",
+              "relation": "to"
             }
           ]
         },
@@ -1070,8 +1099,71 @@
               "graph": "combat-detail",
               "node": "transition",
               "relation": "transition"
+            },
+            {
+              "graph": "combat-detail",
+              "node": "resolved",
+              "relation": "terminalState"
             }
           ]
+        },
+        {
+          "id": "resolved",
+          "type": "state",
+          "title": "Savaş tamamlandı",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "variables": {}
+          },
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "id": "attack",
+          "type": "variable",
+          "title": "Saldırı gücü",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "dataType": "integer",
+            "unit": "ATK",
+            "initial": null,
+            "min": 0,
+            "max": null,
+            "scope": "project"
+          },
+          "inputs": [],
+          "outputs": []
+        },
+        {
+          "id": "defense",
+          "type": "variable",
+          "title": "Savunma gücü",
+          "status": "draft",
+          "description": "",
+          "rules": "",
+          "rationale": "",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "dataType": "integer",
+            "unit": "DEF",
+            "initial": null,
+            "min": 0,
+            "max": null,
+            "scope": "project"
+          },
+          "inputs": [],
+          "outputs": []
         }
       ],
       "edges": [
@@ -1114,6 +1206,18 @@
           "fsm": {
             "x": 570,
             "y": 270
+          },
+          "resolved": {
+            "x": 50,
+            "y": 490
+          },
+          "attack": {
+            "x": 310,
+            "y": 490
+          },
+          "defense": {
+            "x": 570,
+            "y": 490
           }
         }
       }
