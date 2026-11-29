@@ -1,8 +1,30 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EFSS.UI · Game Design</title><link rel="stylesheet" href="vendor/litegraph/litegraph.css"><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="brand"><strong>EFSS<span>.UI</span></strong><small>GAME DESIGN / GRAPH EDITOR</small></div><input id="project" aria-label="Proje adı" value="Yeni oyun tasarımı"><select id="graphSelect" aria-label="Aktif grafik"></select><div class="spacer"></div><button id="new">Yeni</button><button id="demo">Örnek</button><select id="profileSelect" aria-label="Oyun tasarım şablonu"><option value="">Tür şablonu…</option></select><button id="open">İçe aktar</button><button id="export" class="primary">JSON dışa aktar</button><input id="file" type="file" accept=".json,application/json" hidden></header>
-<div class="workspace"><aside class="library"><h2>Düğüm kütüphanesi</h2><input id="search" placeholder="Düğüm ara…" aria-label="Düğüm ara"><div id="palette"></div><details><summary>Tipografi</summary><label>Adobe Fonts kit ID<input id="kit" placeholder="abc1234"></label><label>Font ailesi<input id="font" placeholder="source-sans-3"></label><button id="applyFont">Uygula</button><small>Lisanslı web kit veya yerel font; Türkçe fallback etkin.</small></details></aside>
-<main><div id="canvasWrap"><canvas id="graph" tabindex="0" aria-label="Oyun tasarımı grafiği"></canvas></div><div class="hint">Porttan porta sürükle · Boş alanda sürükle / tekerlekle yakınlaş · Delete: sil</div></main>
-<aside class="inspector"><h2>Özellikler</h2><div id="inspector">Bir düğüm seç.</div><hr><h2>Bağlantılar</h2><div id="edges"></div><div id="issues" aria-live="polite" hidden></div></aside></div>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFSS.UI · Game Design Studio</title>
+<link rel="stylesheet" href="vendor/litegraph/litegraph.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>EFSS<span>.UI</span></strong><small>GAME DESIGN STUDIO</small></div></div>
+ <div class="project-field"><small>PROJE</small><input id="project" aria-label="Proje adı" value="Yeni oyun tasarımı"></div>
+ <div class="toolbar"><button id="new">Yeni</button><button id="open">İçe aktar</button><a id="export" class="primary button" href="#" download="game-design.json">JSON dışa aktar <span aria-hidden="true">↗</span></a><input id="file" type="file" accept=".json,application/json" hidden><button id="preferences" title="Görünüm tercihleri" aria-label="Görünüm tercihleri">⚙</button></div>
+</header>
+<div class="workspace">
+ <aside class="library">
+  <div class="section-heading"><span class="eyebrow">KÜTÜPHANE</span><h2>Düğümler</h2></div>
+  <input id="search" type="search" placeholder="Düğüm ara…" aria-label="Düğüm ara">
+  <div id="palette"></div>
+ </aside>
+ <main>
+  <div class="canvas-toolbar"><div class="graph-nav"><span class="eyebrow">GRAFİK</span><select id="graphSelect" aria-label="Aktif grafik"></select></div><div class="canvas-actions"><button id="demo">Örnek</button><select id="profileSelect" aria-label="Oyun tasarım şablonu"><option value="">Tür şablonu…</option></select><button id="fit" title="Tüm düğümleri görüntüle">Sığdır</button></div></div>
+  <div id="canvasWrap"><canvas id="graph" tabindex="0" aria-label="Oyun tasarımı grafiği"></canvas></div>
+  <div class="hint">Porttan porta bağla <span>·</span> Tekerlek: yakınlaş <span>·</span> Delete: sil</div>
+ </main>
+ <aside class="inspector"><div class="section-heading"><span class="eyebrow">DÜZENLE</span><h2>Özellikler</h2></div><div id="inspector">Bir düğüm seç.</div><hr><div class="section-heading"><span class="eyebrow">İLİŞKİLER</span><h2>Bağlantılar</h2></div><div id="edges"></div><div id="issues" aria-live="polite" hidden></div></aside>
+</div>
 <footer><span id="status" role="status" aria-live="polite">Yükleniyor…</span><span id="counts">EFSS JSON v2</span></footer>
-<script src="vendor/litegraph/litegraph.js"></script><script type="module" src="src/editor.mjs"></script></body></html>
+<dialog id="settings"><div class="section-heading"><span class="eyebrow">KİŞİSEL TERCİHLER</span><h2>Görünüm</h2></div><p>Varsayılan yazı tipi sistem fontudur. Adobe Fonts isteğe bağlıdır; proje dosyalarına kaydedilmez.</p><details><summary>Adobe Fonts / özel font</summary><label>Web Project Kit ID<input id="kit" placeholder="abc1234"></label><label>Font ailesi<input id="font" placeholder="source-sans-3"></label><button id="applyFont">Uygula</button> <button id="resetFont">Varsayılana dön</button></details><form method="dialog"><button class="primary">Kapat</button></form></dialog>
+<script src="vendor/litegraph/litegraph.js"></script><script type="module" src="src/editor.mjs"></script>
+</body></html>
