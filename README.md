@@ -29,3 +29,6 @@ Yedi referans mekanik ailesi için tür şablonları ve 15 yeni alan odaklı dü
 
 ## Geliştirme öncesi denetim
 `npm run validate -- game-design.json` yapıyı denetler; `--ready` ile açık tasarım kararlarını ve eksik kabul ölçütlerini de hata çıkış koduna dönüştürür. UI'daki **Geliştirmeye hazır mı?** düğmesi açık alanları listeler; tıklayarak ilgili düğüme geçilir. Bu kontrol bir oyunun dengeli veya hatasız olduğunu kanıtlamaz. Çapraz grafik bağlantıları, boş alandaki port seçim formundan kurulabilir. Taslak belgeler yapısal olarak geçerliyse dışa aktarılabilir.
+
+### Semantik denetim
+Hazırlık kontrolü kaynak sınırları, sayısal olasılık tabloları, formül referansları/işlem argümanları ve FSM erişilebilirliği için temel kontrolleri içerir. Serbest metin ifadeler açıklama olarak saklanır; değerlendirilmez. Yapısal formüllerde `{op,args}`, yerel `{ref:"nodeId"}` veya nitelikli `{ref:{graph,node}}` kullan. `examples/dam.efss.json` küçük bir baraj yönetimi test örneğidir; gerçek oyunun tasarımı değildir. Hazırlık sonucu bir kontrol listesi, tam işlevsel doğruluk garantisi değil.

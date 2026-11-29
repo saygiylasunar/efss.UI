@@ -1,5 +1,6 @@
 
 import {validateDocument} from './ecosystem.mjs';
+import {semanticIssues} from './semantics.mjs';
 const present=v=>v!==undefined&&v!==null&&(typeof v!=='string'||v.trim()!=='')&&(!Array.isArray(v)||v.length>0);
 const essential={
  vision:['pillars'],player:['objective'],variable:['dataType','initial'],formula:['expression'],condition:['predicate'],decision:['alternatives'],resource:['unit','initial','min'],reward:['amount','eligibility'],progression:['curve'],timing:['clock','unit'],spatial:['coordinateSystem','placementRules'],inventory:['capacity','transferRules'],recipe:['inputs','outputs','duration'],entity:['category','attributes'],combat:['mode','damage','deathPolicy'],ability:['effects'],quest:['objectives'],loot:['entries','selection'],match:['phases','winCondition','lossCondition'],team:['size','roles'],agentBehavior:['priorities'],persistence:['savedFields','resetPolicy'],network:['authority','replication','disconnectPolicy'],market:['currency','pricing'],transition:['trigger'],metric:['definition','measurement'],invariant:['predicate'],test:['given','when','then'],technical:['component','interfaces']
@@ -25,5 +26,6 @@ export function readiness(doc){
    for(const {r,n:t} of transitions)for(const relation of ['from','to'])if((t.refs||[]).filter(q=>q.relation===relation&&doc.graphs.find(g=>g.id===q.graph)?.nodes.some(n=>n.id===q.node&&n.type==='state')).length!==1)add(r.graph,r.node,'refs.'+relation,'Geçişin '+relation+' durum referansı eksik.');
   }
  }
+ missing.push(...semanticIssues(doc));
  return {ready:missing.length===0&&structural.warnings.length===0,structural,missing};
 }

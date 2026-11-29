@@ -11,3 +11,5 @@
 - spatial, timing, inventory, recipe, entity, combat, ability, quest, loot, match, team, agentBehavior, persistence, network ve market alanlarında parameters nesnesindeki null değerleri eksik karar olarak bildir; referans oyunlardan değer uydurma. Network düğümü yalnızca uygulama sözleşmesidir. Varlıkların ikili dosyaları JSON'a gömülmek zorunda değildir.
 
 - Yapısal doğrulama ile geliştirmeye hazır olmayı ayrı değerlendir. EFSS.UI deposundaki `npm run validate -- <dosya> --ready` yardımcı denetimdir. Taslak JSON geçerli olabilir; eksik parametreyi onaylı değer gibi ele alma.
+
+- Formül AST'sinde `{op,args}`, `{ref:"nodeId"}` veya `{ref:{graph,node}}` kullanılır. Metin ifadelerini kaynak kodu olarak çalıştırma; birim, sınır ve etkileri uygulamada doğrula.

@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readiness} from '../src/readiness.mjs';import {damExample} from '../src/dam-example.mjs';import {semanticIssues} from '../src/semantics.mjs';
+test('bounded dam design fixture passes readiness heuristic',()=>assert.equal(readiness(damExample()).ready,true));
+test('missing formula reference and invalid resource bound are flagged',()=>{const d=damExample(),ns=d.graphs[0].nodes;ns.find(n=>n.id==='water').parameters.initial=110;ns.find(n=>n.id==='pressure').parameters.expression={ref:'unknown'};assert.equal(semanticIssues(d).length,2);assert.equal(readiness(d).ready,false);});

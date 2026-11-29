@@ -1,0 +1,763 @@
+{
+  "format": "efss.game-design",
+  "version": 2,
+  "project": {
+    "title": "Örnek: Baraj Kolonisi",
+    "description": "EFSS doğrulama örneği; tam oyun GDD’si veya kullanıcının onaylı oyun tasarımı değildir.",
+    "vision": "Küçük bir baraj kolonisini üretim ve onarım kararlarıyla ayakta tut.",
+    "genre": "Tur tabanlı yönetim",
+    "audience": "Kaynak yönetimi ve üs inşası seven oyuncular",
+    "pillars": [
+      "Anlaşılır kaynak dengesi",
+      "Sonuçları görülebilen kararlar",
+      "Küçük ölçekli inşa"
+    ],
+    "constraints": [],
+    "revisionNotes": []
+  },
+  "rootGraph": "root",
+  "graphs": [
+    {
+      "id": "root",
+      "title": "Ana grafik",
+      "description": "",
+      "parent": null,
+      "nodes": [
+        {
+          "id": "space",
+          "type": "spatial",
+          "title": "Baraj yerleşimi",
+          "status": "ready",
+          "description": "",
+          "rules": "Dolu hücreye inşa edilmez; üretim odaları bir koridorla bağlı olmalıdır.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "coordinateSystem": "grid",
+            "dimensions": [
+              8,
+              6
+            ],
+            "cellSize": 1,
+            "placementRules": [
+              "empty-cell",
+              "connected-corridor"
+            ]
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-0",
+              "label": "Mevcut modüller",
+              "kind": "influence",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "type": "timing",
+          "title": "Üretim zamanı",
+          "status": "ready",
+          "description": "",
+          "rules": "Her turda önce giriş, sonra üretim, tüketim ve hasar hesaplanır.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "clock": "turn",
+            "unit": "turn",
+            "duration": 1,
+            "offlinePolicy": "none"
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-1",
+              "label": "Tur",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "water",
+          "type": "resource",
+          "title": "Rezervuar suyu",
+          "status": "ready",
+          "description": "",
+          "rules": "Su 0–100 arasında tutulur; taşma durumunda hasar oluşur.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "unit": "water",
+            "initial": 40,
+            "min": 0,
+            "max": 100
+          },
+          "inputs": [],
+          "outputs": [
+            {
+              "id": "out-3",
+              "label": "Su",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "out-8",
+              "label": "Su seviyesi",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "out-14",
+              "label": "Su sınırı",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "type": "resource",
+          "title": "Enerji",
+          "status": "ready",
+          "description": "",
+          "rules": "Enerji 0–60 arasında tutulur. Her üretim turu stoktan beslenir.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "unit": "energy",
+            "initial": 10,
+            "min": 0,
+            "max": 60
+          },
+          "inputs": [
+            {
+              "id": "in-6",
+              "label": "Enerji",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-7",
+              "label": "Maliyet",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "out-15",
+              "label": "Enerji sınırı",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "turbine",
+          "type": "recipe",
+          "title": "Türbin",
+          "status": "ready",
+          "description": "",
+          "rules": "Su yeterliyse 4 su tüketerek 3 enerji üret; stok sınırında fazlalık kaybolur.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "inputs": [
+              {
+                "ref": {
+                  "graph": "root",
+                  "node": "water"
+                },
+                "amount": 4
+              }
+            ],
+            "outputs": [
+              {
+                "ref": {
+                  "graph": "root",
+                  "node": "power"
+                },
+                "amount": 3
+              }
+            ],
+            "duration": 1
+          },
+          "inputs": [
+            {
+              "id": "in-3",
+              "label": "Su",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "in-4",
+              "label": "Üretim",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-6",
+              "label": "Enerji",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "out-12",
+              "label": "Tur sonu",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "health",
+          "type": "variable",
+          "title": "Yapısal dayanıklılık",
+          "status": "ready",
+          "description": "",
+          "rules": "Hasar ve onarım sonrasında 0–100 sınırını koru.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "dataType": "integer",
+            "unit": "hp",
+            "initial": 100,
+            "min": 0,
+            "max": 100
+          },
+          "inputs": [
+            {
+              "id": "in-9",
+              "label": "Hasar",
+              "kind": "data",
+              "dataType": "any"
+            },
+            {
+              "id": "in-10",
+              "label": "Onarım",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-11",
+              "label": "Devam/bitir",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "out-13",
+              "label": "Dayanıklılık sınırı",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "pressure",
+          "type": "formula",
+          "title": "Basınç hasarı",
+          "status": "ready",
+          "description": "",
+          "rules": "Su 80 değerini geçerse aradaki farkın onda biri kadar aşağı yuvarlanmış hasar ver.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "expression": {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "subtract",
+                          "args": [
+                            {
+                              "ref": "water"
+                            },
+                            80
+                          ]
+                        }
+                      ]
+                    },
+                    10
+                  ]
+                }
+              ]
+            },
+            "unit": "hp",
+            "rounding": "floor"
+          },
+          "inputs": [
+            {
+              "id": "in-8",
+              "label": "Su seviyesi",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-9",
+              "label": "Hasar",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "type": "recipe",
+          "title": "Onarım",
+          "status": "ready",
+          "description": "",
+          "rules": "Enerji varsa 2 enerji tüket, 5 dayanıklılık onar.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "inputs": [
+              {
+                "ref": {
+                  "graph": "root",
+                  "node": "power"
+                },
+                "amount": 2
+              }
+            ],
+            "outputs": [
+              {
+                "ref": {
+                  "graph": "root",
+                  "node": "health"
+                },
+                "amount": 5
+              }
+            ],
+            "duration": 1
+          },
+          "inputs": [
+            {
+              "id": "in-5",
+              "label": "Onarım",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-7",
+              "label": "Maliyet",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-10",
+              "label": "Onarım",
+              "kind": "data",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "choice",
+          "type": "decision",
+          "title": "İş dağıtımı",
+          "status": "ready",
+          "description": "",
+          "rules": "Oyuncu her tur üretim veya onarım seçer.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "actor": "player",
+            "alternatives": [
+              "turbine",
+              "repair"
+            ]
+          },
+          "inputs": [
+            {
+              "id": "in-0",
+              "label": "Mevcut modüller",
+              "kind": "influence",
+              "dataType": "any"
+            },
+            {
+              "id": "in-2",
+              "label": "Karar",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-4",
+              "label": "Üretim",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "out-5",
+              "label": "Onarım",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "loop",
+          "type": "loop",
+          "title": "Ana tur",
+          "status": "ready",
+          "description": "",
+          "rules": "Giriş → karar → üretim/onarım → basınç → yeni tur. Dayanıklılık sıfırda oturum biter.",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "",
+          "reference": "",
+          "parameters": {
+            "entry": "clock",
+            "exit": "health=0",
+            "reset": "new-game"
+          },
+          "inputs": [
+            {
+              "id": "in-1",
+              "label": "Tur",
+              "kind": "flow",
+              "dataType": "any"
+            },
+            {
+              "id": "in-11",
+              "label": "Devam/bitir",
+              "kind": "feedback",
+              "dataType": "any"
+            },
+            {
+              "id": "in-12",
+              "label": "Tur sonu",
+              "kind": "feedback",
+              "dataType": "any"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "out-2",
+              "label": "Karar",
+              "kind": "flow",
+              "dataType": "any"
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "type": "acceptance",
+          "title": "Kabul ölçütleri",
+          "status": "ready",
+          "description": "",
+          "rules": "",
+          "rationale": "Örnek tasarım kararı; oyun dengesi için test edilmelidir.",
+          "criteria": "Su ve enerji negatif olmaz; türbin maliyetini karşılayamıyorsa çalışmaz; 90 su seviyesinde 1 hasar oluşur; onarım 100 değerini aşmaz; dayanıklılık sıfırsa yeni tur başlamaz.",
+          "reference": "",
+          "parameters": {},
+          "inputs": [
+            {
+              "id": "in-13",
+              "label": "Dayanıklılık sınırı",
+              "kind": "verification",
+              "dataType": "any"
+            },
+            {
+              "id": "in-14",
+              "label": "Su sınırı",
+              "kind": "verification",
+              "dataType": "any"
+            },
+            {
+              "id": "in-15",
+              "label": "Enerji sınırı",
+              "kind": "verification",
+              "dataType": "any"
+            }
+          ],
+          "outputs": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "kind": "influence",
+          "from": {
+            "node": "space",
+            "port": "out-0"
+          },
+          "to": {
+            "node": "choice",
+            "port": "in-0"
+          },
+          "label": "Mevcut modüller"
+        },
+        {
+          "id": "e1",
+          "kind": "flow",
+          "from": {
+            "node": "clock",
+            "port": "out-1"
+          },
+          "to": {
+            "node": "loop",
+            "port": "in-1"
+          },
+          "label": "Tur"
+        },
+        {
+          "id": "e2",
+          "kind": "flow",
+          "from": {
+            "node": "loop",
+            "port": "out-2"
+          },
+          "to": {
+            "node": "choice",
+            "port": "in-2"
+          },
+          "label": "Karar"
+        },
+        {
+          "id": "e3",
+          "kind": "data",
+          "from": {
+            "node": "water",
+            "port": "out-3"
+          },
+          "to": {
+            "node": "turbine",
+            "port": "in-3"
+          },
+          "label": "Su"
+        },
+        {
+          "id": "e4",
+          "kind": "flow",
+          "from": {
+            "node": "choice",
+            "port": "out-4"
+          },
+          "to": {
+            "node": "turbine",
+            "port": "in-4"
+          },
+          "label": "Üretim"
+        },
+        {
+          "id": "e5",
+          "kind": "flow",
+          "from": {
+            "node": "choice",
+            "port": "out-5"
+          },
+          "to": {
+            "node": "repair",
+            "port": "in-5"
+          },
+          "label": "Onarım"
+        },
+        {
+          "id": "e6",
+          "kind": "data",
+          "from": {
+            "node": "turbine",
+            "port": "out-6"
+          },
+          "to": {
+            "node": "power",
+            "port": "in-6"
+          },
+          "label": "Enerji"
+        },
+        {
+          "id": "e7",
+          "kind": "data",
+          "from": {
+            "node": "power",
+            "port": "out-7"
+          },
+          "to": {
+            "node": "repair",
+            "port": "in-7"
+          },
+          "label": "Maliyet"
+        },
+        {
+          "id": "e8",
+          "kind": "data",
+          "from": {
+            "node": "water",
+            "port": "out-8"
+          },
+          "to": {
+            "node": "pressure",
+            "port": "in-8"
+          },
+          "label": "Su seviyesi"
+        },
+        {
+          "id": "e9",
+          "kind": "data",
+          "from": {
+            "node": "pressure",
+            "port": "out-9"
+          },
+          "to": {
+            "node": "health",
+            "port": "in-9"
+          },
+          "label": "Hasar"
+        },
+        {
+          "id": "e10",
+          "kind": "data",
+          "from": {
+            "node": "repair",
+            "port": "out-10"
+          },
+          "to": {
+            "node": "health",
+            "port": "in-10"
+          },
+          "label": "Onarım"
+        },
+        {
+          "id": "e11",
+          "kind": "feedback",
+          "from": {
+            "node": "health",
+            "port": "out-11"
+          },
+          "to": {
+            "node": "loop",
+            "port": "in-11"
+          },
+          "label": "Devam/bitir"
+        },
+        {
+          "id": "e12",
+          "kind": "feedback",
+          "from": {
+            "node": "turbine",
+            "port": "out-12"
+          },
+          "to": {
+            "node": "loop",
+            "port": "in-12"
+          },
+          "label": "Tur sonu"
+        },
+        {
+          "id": "e13",
+          "kind": "verification",
+          "from": {
+            "node": "health",
+            "port": "out-13"
+          },
+          "to": {
+            "node": "test",
+            "port": "in-13"
+          },
+          "label": "Dayanıklılık sınırı"
+        },
+        {
+          "id": "e14",
+          "kind": "verification",
+          "from": {
+            "node": "water",
+            "port": "out-14"
+          },
+          "to": {
+            "node": "test",
+            "port": "in-14"
+          },
+          "label": "Su sınırı"
+        },
+        {
+          "id": "e15",
+          "kind": "verification",
+          "from": {
+            "node": "power",
+            "port": "out-15"
+          },
+          "to": {
+            "node": "test",
+            "port": "in-15"
+          },
+          "label": "Enerji sınırı"
+        }
+      ],
+      "layout": {
+        "nodes": {
+          "space": {
+            "x": 50,
+            "y": 60
+          },
+          "clock": {
+            "x": 325,
+            "y": 60
+          },
+          "water": {
+            "x": 600,
+            "y": 60
+          },
+          "power": {
+            "x": 875,
+            "y": 60
+          },
+          "turbine": {
+            "x": 50,
+            "y": 295
+          },
+          "health": {
+            "x": 325,
+            "y": 295
+          },
+          "pressure": {
+            "x": 600,
+            "y": 295
+          },
+          "repair": {
+            "x": 875,
+            "y": 295
+          },
+          "choice": {
+            "x": 50,
+            "y": 530
+          },
+          "loop": {
+            "x": 325,
+            "y": 530
+          },
+          "test": {
+            "x": 600,
+            "y": 530
+          }
+        }
+      }
+    }
+  ],
+  "crossEdges": []
+}
