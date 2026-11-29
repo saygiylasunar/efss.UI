@@ -100,7 +100,7 @@ export function blank(title="Yeni oyun tasarımı"){return {format:"efss.game-de
 
 export function validate(g){
  const errors=[],warnings=[],fail=s=>errors.push(s),warn=s=>warnings.push(s);
- const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x),str=x=>typeof x==="string",id=x=>str(x)&&/^[a-zA-Z0-9_.:-]{1,128}$/.test(x);
+ const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x),str=x=>typeof x==="string",id=x=>str(x)&&/^[a-zA-Z0-9_.:-]{1,128}$/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
  if(!obj(g)||g.format!=="efss.game-design"||g.version!==1||!Array.isArray(g.nodes)||!Array.isArray(g.edges)||!obj(g.project)||!str(g.project.title)||!obj(g.layout)||!obj(g.layout.nodes))return {errors:["EFSS v1 şeması geçersiz."],warnings};
  if(g.nodes.length>1000||g.edges.length>5000)return {errors:["Grafik boyutu sınırı aşıldı."],warnings};
  const ns=new Map(),es=new Set(),used=new Set(),targets=new Set(),degree=new Map(),deps=new Map();
@@ -115,7 +115,7 @@ export function validate(g){
  for(const e of g.edges){
   if(!obj(e)||!id(e.id)||es.has(e.id)||!obj(e.from)||!obj(e.to)||!Object.hasOwn(REL,e.kind)||!str(e.label)){fail("Geçersiz bağlantı.");continue;}es.add(e.id);
   const a=ns.get(e.from.node),b=ns.get(e.to.node),p=Array.isArray(a?.outputs)&&a.outputs.find(x=>x?.id===e.from.port),q=Array.isArray(b?.inputs)&&b.inputs.find(x=>x?.id===e.to.port);
-  if(!p||!q||p.kind!==e.kind||q.kind!==e.kind||!(p.dataType===q.dataType||p.dataType==="any"||q.dataType==="any")){fail(e.id+": port/tür uyuşmazlığı.");continue;}
+  if(!p||!q||a.id===b.id||p.kind!==e.kind||q.kind!==e.kind||!(p.dataType===q.dataType||p.dataType==="any"||q.dataType==="any")){fail(e.id+": port/tür uyuşmazlığı.");continue;}
   const sig=JSON.stringify([e.from,e.to]),t=JSON.stringify(e.to);if(used.has(sig)||targets.has(t))fail(e.id+": yinelenen bağlantı veya dolu giriş.");used.add(sig);targets.add(t);
   if(e.kind==="verification"&&b.type!=="acceptance")fail(e.id+": doğrulama hedefi kabul kriteri olmalı.");
   if(e.kind==="dependency")deps.get(a.id).push(b.id);
