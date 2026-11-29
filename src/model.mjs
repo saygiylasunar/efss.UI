@@ -94,7 +94,75 @@ export function uid(){return globalThis.crypto?.randomUUID?.()||"n-"+Date.now().
 
 export function port(id,kind="flow",dataType="any",label=id){return {id,label,kind,dataType};}
 
-export function node(type,id=uid(),title=TYPES[type][0]){return {id,type,title,status:"draft",description:"",rules:"",rationale:"",criteria:"",reference:"",parameters:{},inputs:[port("in")],outputs:[port("out")]};}
+export const PARAMETER_TEMPLATES={
+  "player": {
+    "objective": null,
+    "availableInformation": [],
+    "strategies": []
+  },
+  "action": {
+    "cost": null,
+    "requirements": [],
+    "effects": []
+  },
+  "decision": {
+    "actor": null,
+    "alternatives": [],
+    "information": [],
+    "utility": null
+  },
+  "condition": {
+    "predicate": null
+  },
+  "event": {
+    "outcomes": [],
+    "probabilityModel": null
+  },
+  "resource": {
+    "unit": null,
+    "initial": null,
+    "min": null,
+    "max": null,
+    "sources": [],
+    "sinks": []
+  },
+  "reward": {
+    "amount": null,
+    "unit": null,
+    "eligibility": null
+  },
+  "progression": {
+    "curve": null,
+    "thresholds": []
+  },
+  "motivation": {
+    "hypothesis": null,
+    "metric": null
+  },
+  "balance": {
+    "metric": null,
+    "target": null,
+    "tolerance": null
+  },
+  "risk": {
+    "probability": null,
+    "cost": null,
+    "mitigation": null
+  },
+  "loop": {
+    "entry": null,
+    "exit": null,
+    "reset": null
+  },
+  "feedback": {
+    "signal": null,
+    "delay": null
+  },
+  "state": {
+    "variables": {}
+  }
+};
+export function node(type,id=uid(),title=TYPES[type][0]){return {id,type,title,status:"draft",description:"",rules:"",rationale:"",criteria:"",reference:"",parameters:JSON.parse(JSON.stringify(PARAMETER_TEMPLATES[type]||{})),inputs:[port("in")],outputs:[port("out")]};}
 
 export function blank(title="Yeni oyun tasarımı"){return {format:"efss.game-design",version:1,project:{title,description:""},nodes:[],edges:[],layout:{nodes:{}}};}
 
@@ -122,7 +190,7 @@ export function validate(g){
   degree.set(a.id,degree.get(a.id)+1);degree.set(b.id,degree.get(b.id)+1);
  }
  const state=new Map();function visit(k){if(state.get(k)===1){fail("Ön koşul döngüsü: "+k);return;}if(state.get(k)===2)return;state.set(k,1);for(const x of deps.get(k))visit(x);state.set(k,2);}for(const k of ns.keys())visit(k);
- for(const [k,n] of ns){if(!degree.get(k)&&n.type!=="note")warn(n.title+": bağlantısız.");if(n.type==="task"&&!n.criteria.trim()&&!g.edges.some(e=>e?.kind==="verification"&&e.from?.node===k))warn(n.title+": kabul koşulu yok.");}
+ for(const [k,n] of ns){if(!degree.get(k)&&n.type!=="note")warn(n.title+": bağlantısız.");if(n.type==="decision"&&g.edges.filter(e=>e?.from?.node===k&&e.kind==="flow").length<2)warn(n.title+": en az iki karar dalı tanımla.");if(n.type==="task"&&!n.criteria.trim()&&!g.edges.some(e=>e?.kind==="verification"&&e.from?.node===k))warn(n.title+": kabul koşulu yok.");}
  return {errors,warnings};
 }
 
@@ -141,5 +209,29 @@ export function example(){
  for(const [i,[id,type,title,rules]] of specs.entries()){const n=node(type,id,title);n.rules=rules;n.inputs=[];n.outputs=[];if(id==="test")n.criteria="Ödül gelişimi etkiler ve yeni macera başlayabilir.";if(id==="reward")n.rationale="Ödül, kazanım ile harcanan çaba arasında anlaşılır ilişki kurar.";if(id==="motivation")n.rationale="Yetkinlik algısını destekleme hipotezi; oyuncu testi gerekir.";g.nodes.push(n);g.layout.nodes[id]={x:50+(i%4)*250,y:70+Math.floor(i/4)*230};}
  const links=[["adventure","encounter","flow"],["encounter","combat","flow"],["combat","reward","flow"],["reward","growth","flow"],["growth","adventure","feedback"],["growth","motivation","influence"],["growth","test","verification"]];
  for(const [i,[a,b,k]] of links.entries()){const p="out-"+i,q="in-"+i;g.nodes.find(n=>n.id===a).outputs.push(port(p,k,"any",REL[k]));g.nodes.find(n=>n.id===b).inputs.push(port(q,k,"any",REL[k]));g.edges.push({id:"e"+i,kind:k,from:{node:a,port:p},to:{node:b,port:q},label:""});}
+ return g;
+}
+
+export function decisionExample(){
+ const g=blank("Örnek: karar ve gelişim döngüsü");g.project.description="Örnek tasarım; oyun değerleri ve psikoloji hipotezleri onaylanmış değildir.";
+ const specs=[
+ ["player","player","Oyuncu",30,30,"Hedef: ilerleme; seçenekleri değerlendirebilir."],
+ ["adventure","mechanic","Macera",300,30,"Yeni karşılaşmayı başlat."],
+ ["encounter","event","Karşılaşma",570,30,"Olayı ağırlıklara göre seç."],
+ ["decision","decision","Savaş veya kaç",840,30,"Oyuncu mevcut duruma göre seçenek seçer."],
+ ["combat","system","Savaş",1110,30,"Savaş sonucu hesaplanır."],
+ ["result","condition","Başarılı mı?",1380,30,"Başarı ve başarısızlık dallarını ayır."],
+ ["retreat","action","Geri çekil",840,260,"Karşılaşmayı sonlandır, maliyeti uygula."],
+ ["recovery","mechanic","Toparlanma",1380,260,"Başarısızlıktan sonra tekrar giriş sağla."],
+ ["reward","reward","Ödül",1110,470,"Başarılı sonuca göre kaynak ve XP üret."],
+ ["growth","progression","Gelişim",570,470,"Kaynakları gelişime dönüştür."],
+ ["resource","resource","Kaynak ekonomisi",840,470,"Üretim ve harcamayı ayrı takip et."],
+ ["risk","risk","Risk / bedel",1110,260,"Seçeneklerin maliyetini oyuncuya anlaşılır göster."],
+ ["motivation","motivation","Yetkinlik hissi",300,470,"Gelişimi görünür kıl."],
+ ["balance","balance","Denge kontrolü",570,260,"Ödül, zorluk ve maliyet dengesini değerlendir."],
+ ["test","acceptance","Döngü kabulü",30,470,""]];
+ for(const [id,type,title,x,y,rules] of specs){const n=node(type,id,title);n.rules=rules;n.inputs=[];n.outputs=[];n.rationale=["reward","risk","decision","balance","motivation"].includes(type)?"Tasarım hipotezi; oyuncu testi ve ölçüm ile doğrulanmalı.":"";if(id==="test")n.criteria="Başarı ödül ve gelişim üretir; kaçış ve başarısızlık yeniden maceraya dönebilir; kaynak sınırları korunur.";g.nodes.push(n);g.layout.nodes[id]={x,y};}
+ const links=[["player","adventure","flow","Başla"],["adventure","encounter","flow","Yeni olay"],["encounter","decision","flow","Karşılaşma"],["decision","combat","flow","Savaş"],["decision","retreat","flow","Kaç"],["combat","result","flow","Sonuç"],["result","reward","flow","Başarılı"],["result","recovery","flow","Başarısız"],["retreat","recovery","flow","Toparlan"],["recovery","adventure","feedback","Yeniden dene"],["reward","resource","data","Kaynak kazanımı","resource_delta"],["reward","growth","data","XP kazanımı","xp_delta"],["resource","growth","data","Harcanabilir kaynak","resource_state"],["growth","adventure","feedback","Yeni güç seviyesi"],["risk","decision","influence","Algılanan maliyet"],["balance","reward","influence","Ödül dengesi"],["growth","motivation","influence","İlerleme algısı"],["growth","test","verification","Döngü"],["recovery","test","verification","Toparlanma"],["resource","test","verification","Kaynak sınırları"],["risk","reward","tradeoff","Risk ve ödül"]];
+ for(const [i,[a,b,k,label,dt="any"]] of links.entries()){const p="out-"+i,q="in-"+i;g.nodes.find(n=>n.id===a).outputs.push(port(p,k,dt,label));g.nodes.find(n=>n.id===b).inputs.push(port(q,k,dt,label));g.edges.push({id:"e"+i,kind:k,from:{node:a,port:p},to:{node:b,port:q},label});}
  return g;
 }

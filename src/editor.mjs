@@ -1,4 +1,4 @@
-import {TYPES,REL,STATES,uid,node,blank,validate,migrate,example} from './model.mjs';
+import {TYPES,REL,STATES,uid,node,blank,validate,migrate,example,decisionExample} from './model.mjs';
 const $=id=>document.getElementById(id),clone=o=>JSON.parse(JSON.stringify(o)),KEY='efss.ui.graph.v1';
 const status=s=>$('status').textContent=s;
 const make=(tag,text,parent)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;};
@@ -40,12 +40,12 @@ $('search').oninput=palette;palette();
 $('project').onchange=()=>{project.title=$('project').value.trim()||'Yeni oyun tasarımı';$('project').value=project.title;dirty=true;};
 $('check').onclick=()=>{const v=report();status(v.errors.length?v.errors.length+' hata bulundu.':'Yapısal doğrulama başarılı.');};
 $('new').onclick=()=>{if(confirm('Mevcut grafiğin yerine boş grafik açılsın mı?'))load(blank());};
-$('demo').onclick=()=>{if(confirm('Mevcut grafiğin yerine örnek grafik açılsın mı?'))load(example());};
+$('demo').onclick=()=>{if(confirm('Mevcut grafiğin yerine örnek grafik açılsın mı?'))load(decisionExample());};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;if(f.size>10e6)throw Error('Dosya çok büyük');const g=JSON.parse(await f.text());load(g);status('JSON içe aktarıldı.');}catch(e){status('İçe aktarma hatası: '+e.message);}finally{$('file').value='';}};
 $('export').onclick=()=>{const v=report();if(v.errors.length){status('Önce yapısal hataları düzeltin.');return;}const g=snapshot(),blob=new Blob([JSON.stringify(g,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download='game-design.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('EFSS JSON dışa aktarıldı.');};
 function applyFont(){const kit=$('kit').value.trim(),font=$('font').value.trim();if(kit&&!/^[a-z0-9]{5,12}$/i.test(kit)){status('Geçersiz Adobe kit ID.');return;}if(font&&!/^[a-zA-Z0-9 _-]{1,100}$/.test(font)){status('Geçersiz font ailesi.');return;}document.getElementById('adobeKit')?.remove();if(kit){const link=make('link');link.id='adobeKit';link.rel='stylesheet';link.href='https://use.typekit.net/'+kit+'.css';document.head.append(link);}const stack=(font?'"'+font+'",':'')+'"Segoe UI",Arial,sans-serif';document.documentElement.style.setProperty('--font',stack);canvas.title_text_font='bold 14px '+stack;canvas.inner_text_font='12px '+stack;document.fonts?.ready.then(()=>canvas.setDirty(true,true));try{localStorage.setItem('efss.font',JSON.stringify({kit,font}));}catch{}status('Font ayarı güncellendi.');}
 $('applyFont').onclick=applyFont;try{const f=JSON.parse(localStorage.getItem('efss.font')||'{}');$('kit').value=f.kit||'';$('font').value=f.font||'';if(f.kit||f.font)applyFont();}catch{}
 const resize=()=>{const r=$('canvasWrap').getBoundingClientRect();canvas.resize(Math.max(1,Math.floor(r.width)),Math.max(1,Math.floor(r.height)));};new ResizeObserver(resize).observe($('canvasWrap'));resize();
-try{const saved=localStorage.getItem(KEY);load(saved?JSON.parse(saved):example());status('Hazır · JSON tasarım editörü');}catch(e){load(example());status('Yerel grafik açılamadı: '+e.message);}
+try{const saved=localStorage.getItem(KEY);load(saved?JSON.parse(saved):decisionExample());status('Hazır · JSON tasarım editörü');}catch(e){load(decisionExample());status('Yerel grafik açılamadı: '+e.message);}
 let last='';setInterval(()=>{try{const g=snapshot(),s=JSON.stringify(g);if(s!==last&&!validate(g).errors.length){localStorage.setItem(KEY,s);last=s;}dirty=false;}catch(e){status('Yerel kayıt hatası: '+e.message);}},1500);
