@@ -1,41 +1,101 @@
-# EFSS.UI — Kullanım kılavuzu
-ComfyUI estetiğinde, **çalıştırılmayan** semantik oyun tasarım grafiği. Oyun motoru, model yükleyici, Run veya UI'ya AI bağlantısı yoktur.
+# Kullanım kılavuzu
 
-## Kullanım
-Node.js 20+ ile:
-```sh
-npm start
+EFSS.UI, oyun fikirlerini birbirine bağlanan kutularla düzenleyen bir tasarım aracıdır. Bir oyun motoru değildir. Oluşturulan tasarım, geliştirme sırasında bir rehber olarak kullanılır.
+
+## 1. Kurulum ve açılış
+
+1. [Node.js](https://nodejs.org/) sitesinden LTS sürümünü indirip kurun (20 veya üzeri).
+2. [EFSS.UI ana sayfasında](https://github.com/saygiylasunar/efss.UI) **Code → Download ZIP** seçeneğiyle projeyi indirin.
+3. ZIP dosyasını bir klasöre çıkartın.
+4. Çıkartılan klasörü açın. Windows'ta Dosya Gezgini'nin adres çubuğuna `cmd` yazıp Enter'a basın.
+5. Açılan komut penceresine aşağıdaki komutu yazın:
+
+   ```sh
+   npm start
+   ```
+
+6. Tarayıcınızda [localhost:8080](http://localhost:8080) adresini açın.
+
+Komut penceresi açık kaldığı sürece editör kullanılabilir. İlk indirme sonrasında internet bağlantısı veya ek paket kurulumu gerekmez. Kullanımı bitirdiğinizde komut penceresinde Ctrl+C tuşlarına basabilirsiniz.
+
+## 2. Çalışma alanı
+
+| Alan | İşlev |
+|---|---|
+| Sol panel | Tasarıma eklenebilecek düğümler |
+| Orta alan | Düğümlerin yerleştirildiği ve bağlandığı grafik |
+| Sağ panel | Seçilen düğümün özellikleri ve bağlantıları |
+| Üst araç çubuğu | Yeni tasarım oluşturma, dosya açma ve dışa aktarma |
+| Grafik araç çubuğu | Alt grafikler, örnekler ve oyun türü şablonları |
+
+## 3. İlk oyun tasarımı
+
+Örneğin, bir oyuncunun maceraya çıkıp ödül kazanarak güçlendiği bir oyun tasarlamak için:
+
+1. **Yeni** seçeneğiyle boş bir tasarım açın.
+2. Sol panelden Mekanik, Olay, Ödül ve İlerleme düğümlerini ekleyin.
+3. Düğümlerin başlıklarını sırasıyla Macera, Karşılaşma, Ödül ve Gelişim olarak düzenleyin.
+4. Çıkış noktalarını diğer düğümlerin uygun giriş noktalarına sürükleyin.
+5. Her düğümü seçerek kurallarını ve açıklamalarını yazın.
+
+```text
+Macera → Karşılaşma → Ödül → Gelişim
+   ↑                             │
+   └─────────────────────────────┘
 ```
-http://localhost:8080 adresini aç. Harici paket kurulumu gerekmez; Node.js yerel HTTP sunucusu kullanılır. İlk açılışta ana grafik ve savaş alt grafiği olan örnek gelir. Sığdır düğmesi aktif grafiğin tamamını gösterir. Üst seçim ile grafikler arasında geç; Sistem/Alt sistem düğümünden alt grafik oluştur. Boş alana tıklayınca proje sözleşmesini ve grafikler arası bağlantıları JSON olarak düzenleyebilirsin. Düğümde referans ve etki alanı; bağlantıda koşul/etki JSON alanı vardır. Soldaki renk kodlu düğüm gruplarından düğüm ekle, portları sürükleyerek bağla, sağdan mantık ve parametreleri düzenle. Bir portun türünü değiştirmek/silmek için önce ona bağlı bağlantıları kaldır. JSON içe/dışa aktarım ve geçerli grafiğin yerel otomatik kaydı vardır. LiteGraph kaynak kodu MIT lisansıyla sabit upstream commit'ten vendor dizinine alınmıştır; editör çevrimdışı çalışır. Exo 2 ve Source Sans 3 yerel, OFL lisanslı yazı tipleridir; Adobe hesabı veya internet bağlantısı gerekmez.
 
-Portları sağdaki Girişler/Çıkışlar bölümünde etiket, ID, ilişki ve veri tipi alanlarıyla düzenle; Portları uygula ile kaydet. İlişki anahtarları: flow, data, dependency, verification, influence, feedback, tradeoff. Aynı ilişki türündeki portlar görsel olarak bağlanabilir, veri tipi uyumluluğu denetimde kontrol edilir. Bir giriş tek bağlantı alır; birleşim için ayrı girişler ekle. Düğüm ve portlar semantik türlere göre denetlenir. Düğüm tiplerinin öneri parametreleri boş/null olarak başlar; değerleri tasarımcı belirler.
+Bu döngü, oyuncunun ilerledikten sonra yeni bir maceraya başlamasını ifade eder. Kutuların kendisi oyunu çalıştırmaz.
 
-## Oyun deposuna entegrasyon
-Dışa aktarılan dosyayı hedef oyunda `.efss/game-design.json` olarak sakla. `integration/AGENTS.md` içeriğini hedef projenin mevcut AGENTS.md dosyasına birleştir. AI, GitHub/MCP ile JSON'u okur; UI veya EFSS sunucusuna bağlanmaz. JSON tek semantik kaynak; layout yalnızca sunum içindir. `schema/game-design.schema.json` yapıyı, `src/model.mjs` çapraz ilişkileri doğrular. Eski CuvukGraph v1/v2 ve EFSS v1 dosyaları v2 tek belgeye dönüştürülür. v2, graphs/rootGraph/crossEdges içerir; tüm alt grafikler ve referanslar aynı JSON dosyasındadır. src/ecosystem.mjs hiyerarşi, çapraz port ve referansları doğrular. Formül/guard/FSM tanımları tasarım verisidir; simülatör veya formel doğruluk kanıtı yoktur. Etki alanı ilişkisel erişilebilirliktir; nicel nedensellik hesabı değildir. Alt grafik ve çapraz referansları olan düğümleri silmeden önce bağlantıları kaldır. Örnek taslak değerler içerir. Örnek parametreler oyun gereksinimi değildir.
+## 4. Düğümler ve bağlantılar
 
-## Tasarım anayasası
-- Mekanik → dinamik → deneyim (MDA): kuralları, ortaya çıkan davranışı ve hedeflenen deneyimi ayrı düğümlerde ifade et.
-- Oyun teorisi: ajan, strateji, bilgi, fayda, maliyet, risk, ödünleşim ve karar koşullarını açıkla; tek oyunculu sistemlerde de karar/fayda mantığını kullan. Denge iddiaları kanıtlanmadıkça hipotezdir.
-- Psikoloji: özerklik, yetkinlik, ilişkililik, anlaşılır geri bildirim ve adil zorluk. Oyuncu davranışına dair varsayımları test edilebilir gerekçe ve kriterlere bağla.
-- Sistem tasarımı: kaynak üretimi/tüketimi, olasılıklar, sınırlamalar, geri besleme, başarısızlık ve toparlanma, ilerleme. Döngüyü parçalamadan değişiklik yap; akış döngüsü normal, ön koşul döngüsü hatadır.
-- Her kural için kaynak, gerekçe, parametre ve doğrulanabilir kabul koşulu yaz; belirsizleri taslak olarak işaretle.
+Düğüm, bir oyun öğesini temsil eder: karakter, kaynak, kural, olay, karar veya sistem. Bağlantı, iki öğe arasındaki ilişkiyi gösterir.
 
-## Tipografi ve kaynak
-Türkçe UTF-8; Exo 2 başlıklarda ve düğüm başlıklarında, Source Sans 3 metinlerde ve portlarda, sistem monospace fontu JSON alanlarında. Her iki açık kaynak fontun OFL lisansı `vendor/fonts` altında bulunur; Adobe Kit ID alanı kaldırılmıştır. Segoe UI/Arial yedektir. Kullanılan açık kaynak bileşen: https://github.com/jagenjo/litegraph.js (MIT, upstream commit 0555a2f). ComfyUI görsel yaklaşımı ve CuvukVerse/tools/cuvukgraph v2 semantiği referans alınmıştır. ComfyUI kodu kopyalanmamıştır.
+| Bağlantı | Anlamı |
+|---|---|
+| Akış | Bir aşamadan diğerine geçiş |
+| Veri | Bir bilginin veya değerin aktarılması |
+| Ön koşul | Bir işlemin gerçekleşmesi için gereken koşul |
+| Doğrulama | Bir kuralın karşılanması gereken ölçüt |
+| Etki | Bir öğenin diğerini etkilemesi |
+| Geri besleme | Sonucun sonraki işlemleri etkilemesi |
+| Ödünleşim | Bir kazanım karşılığında üstlenilen bedel |
 
-## Indie Studio kapsamı
-Yedi referans mekanik ailesi için tür şablonları ve 15 yeni alan odaklı düğüm tipi eklendi. Şablonlar taslak başlangıç noktasıdır; örnek bağlantılar ve değerler tasarımcı tarafından uyarlanmalıdır. [Kapsam](studio-scope.md).
+Sağ panelde düğümün adı, açıklaması, kuralları ve tasarım gerekçesi düzenlenebilir. Gerekirse **Girişler** ve **Çıkışlar** bölümlerinden yeni bağlantı noktaları oluşturulabilir. Değişiklikler **Portları uygula** seçeneğiyle kaydedilir.
 
-## Geliştirme öncesi denetim
-`npm run validate -- game-design.json` yapıyı denetler; `--ready` ile açık tasarım kararlarını ve eksik kabul ölçütlerini de hata çıkış koduna dönüştürür. Bu isteğe bağlı CLI yardımcı aracıdır; editörde test veya hazırlık butonu yoktur. Taslak veya tamamlanmamış grafikleri dışa aktarabilirsin. Yalnızca bozuk yapısal bağlantılar engellenir. Çapraz grafik bağlantıları, boş alandaki port seçim formundan kurulabilir. Taslak belgeler yapısal olarak geçerliyse dışa aktarılabilir.
+Bir giriş noktası tek bağlantı alır. Birden fazla bağlantı gerektiğinde yeni giriş noktaları eklenir. Bağlı bir port silinmeden veya türü değiştirilmeden önce mevcut bağlantısı kaldırılır.
 
-### Semantik denetim
-Hazırlık kontrolü kaynak sınırları, sayısal olasılık tabloları, formül referansları/işlem argümanları ve FSM erişilebilirliği için temel kontrolleri içerir. Serbest metin ifadeler açıklama olarak saklanır; değerlendirilmez. Yapısal formüllerde `{op,args}`, yerel `{ref:"nodeId"}` veya nitelikli `{ref:{graph,node}}` kullan. `examples/dam.efss.json` küçük bir baraj yönetimi test örneğidir; gerçek oyunun tasarımı değildir. Hazırlık sonucu bir kontrol listesi, tam işlevsel doğruluk garantisi değil.
+Sistem veya Alt sistem düğümünden ayrı bir alt grafik oluşturulabilir. Böylece ekonomi, savaş veya ilerleme gibi büyük sistemler kendi çalışma alanlarında düzenlenebilir.
 
-## Tarayıcı testi
-Normal çalışma üçüncü taraf paket kurulumu gerektirmez. İsteğe bağlı tarayıcı testi: `npm install --no-save --package-lock=false playwright@1.65.1`, `npx playwright install chromium`, `npm run test:browser`. Test örneği açar, grafik değiştirir, yedi türü ve baraj örneğini yükler, JSON dışa/içe aktarımını ve düğüm eklemeyi denetler. GitHub Actions iş akışı push ve PR'da aynı testleri çalıştırır.
+## 5. Görünüm
 
-## Dark Aero
-36 cam renk tonu altı aileye ayrılır. Her düğüm kendi türünün varsayılan tonunu alır; Özellikler > Düğüm rengi bölümünden istenen ton seçilebilir. Özel renk ID'si `layout.nodes[id].aeroColor` olarak saklanır, oyun semantiğini değiştirmez. Tema tamamen yerel CSS ve Canvas ile çalışır.
+Bir düğüm seçildiğinde **Düğüm görünümü** bölümünden 36 renk, ikinci renk, 6 gradyen ve 5 yüzey efekti arasından seçim yapılabilir. Bu tercihler oyunun kurallarını değiştirmez.
 
-Düğüm görünümünde ayrıca altı gradyen (Aero Glass, Aurora, Liquid Ocean, Crystal Prism, Midnight Nebula, Silk), isteğe bağlı ikinci renk ve beş efekt seçimi bulunur. `aeroGradient`, `aeroSecondary` ve `aeroEffect` alanları sadece düğümün layout verisinde saklanır. Eski dosyalar varsayılan görünümle açılır. Efektler statiktir; oyun mantığı veya çalışma motoru değildir.
+Fare tekerleğiyle yakınlaşılabilir, boş çalışma alanı sürüklenebilir ve **Sığdır** seçeneğiyle grafiğin tamamı görüntülenebilir. Seçili düğüm Delete tuşuyla silinebilir.
+
+## 6. Kaydetme ve yeniden açma
+
+- **JSON dışa aktar:** Tasarımı `game-design.json` dosyası olarak indirir.
+- **İçe aktar:** Daha önce kaydedilmiş bir JSON dosyasını açar.
+- **Otomatik kayıt:** Geçerli çalışma tarayıcıda yerel olarak saklanır. Kalıcı yedek için dosyayı dışa aktarın.
+
+Tasarımların tamamlanmış olması gerekmez. Bağlantıları yapısal olarak geçerli olan taslaklar da kaydedilebilir. Yeni tasarım veya şablon açmadan önce mevcut çalışmanın bir kopyasını dışa aktarmak önerilir.
+
+## 7. Yapay zekâ ile oyun geliştirme
+
+JSON, oyunun kurallarını ve ilişkilerini saklayan bir tasarım dosyasıdır. Yapay zekânın EFSS.UI ekranına erişmesine gerek yoktur.
+
+Dışa aktarılan dosyayı yapay zekâya yükleyin veya oyun projenizin içinde `.efss/game-design.json` adıyla saklayın. Proje deposu üzerinden çalışan bir yapay zekâ için [tasarım sözleşmesini](../integration/AGENTS.md) mevcut AGENTS.md dosyasına ekleyebilirsiniz.
+
+Örnek istek:
+
+> Bu oyun tasarımını oku. Mevcut proje kodunu incele ve tasarımda belirlenen kurallara göre geliştir. Belirsiz kararları belirt; eksik değerleri kendiliğinden kesinleştirme.
+
+## İleri kullanım
+
+Formüller, durum makineleri, parametreler ve grafikler arası ilişkiler gerektiğinde JSON alanlarıyla düzenlenebilir. [Dosya biçimi](../schema/game-design.schema.json) ve [geliştirici referansı](technical.md) ayrıntılı bilgi içerir.
+
+---
+
+Geliştiren: **Ersen Filiz**
+
+<sub>Altyapı: [LiteGraph.js](https://github.com/jagenjo/litegraph.js) (MIT). Görsel referans: ComfyUI. Yazı tipleri: Exo 2, Source Sans 3 ([OFL](../vendor/fonts/README.md)).</sub>

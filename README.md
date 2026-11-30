@@ -1,18 +1,23 @@
 # EFSS.UI
 
+**Oyun tasarımı ve sistem modelleme editörü**  
+Geliştiren: [Ersen Filiz](https://github.com/saygiylasunar)
+
 ## Sorun
 
-Oyun tasarımlarında mekanikler, kurallar ve sistemler arasındaki ilişkiler dağınık belgelerde kaldığında tasarım bütünlüğünü korumak ve bu tasarımı yazılıma aktarmak zorlaşır.
+Oyun mekaniklerinin, kuralların ve sistemler arasındaki ilişkilerin farklı belgelerde tutulması, tasarım bütünlüğünün korunmasını ve yazılım geliştirme sürecini güçleştirir.
 
 ## Çözüm
 
-Oyun tasarımını, oyun teorisini ve oyuncu psikolojisini ilişkisel bir düğüm grafiğinde birleştirmek; insanın düzenleyebildiği, yapay zekânın anlayabildiği tek bir JSON belgesine dönüştürmek.
+Oyun tasarımı, oyun teorisi ve oyuncu psikolojisini görsel bir modelde birleştirerek tasarım kararlarını insan ve yapay zekâ tarafından okunabilen tek bir belgeye dönüştürmek.
 
 ## Ürün
 
-EFSS.UI, bağımsız oyun geliştiricileri için ComfyUI esintili, Dark Frutiger Aero tasarımına sahip görsel bir oyun kurgulama editörüdür. Oyun sistemlerini tasarlamayı, ilişkilendirmeyi, düzenlemeyi ve geliştirme sürecine aktarmayı sağlar.
+EFSS.UI, oyun fikirlerinin görsel olarak tasarlanması, düzenlenmesi ve geliştirme sürecine aktarılması için geliştirilmiş bir araçtır. Programlama bilgisi gerektirmeden oyun mekaniklerinin ve sistemler arasındaki ilişkilerin tanımlanmasını sağlar.
 
-[Kullanım kılavuzu](docs/usage.md)
+[Kullanım kılavuzu](docs/usage.md) · [Oyun tasarımı kapsamı](docs/studio-scope.md)
+
+<sub>Görsel yaklaşım: Dark Frutiger Aero, ComfyUI. Grafik altyapısı: LiteGraph.js.</sub>
 
 ---
 

@@ -1,22 +1,42 @@
-# EFSS Indie Studio kapsamı
+# Oyun tasarımı kapsamı
 
-Referanslar: Fallout Shelter, Graveyard Keeper, Dave the Diver, Teamfight Tactics, Escape from Duckov, Capybara Go, Bullet Echo. Hedef bu oyunların mekanik ailelerini ifade etmek; birebir kopyalarını veya AAA/MMO altyapısını üretmek değildir.
+EFSS.UI, bağımsız oyun projelerindeki mekaniklerin, sistemlerin ve oyuncu deneyiminin birlikte tasarlanmasına yönelik 56 düğüm türü ve 7 ilişki türü içerir.
 
-| Mekanik ailesi | Düğüm sözleşmesi |
+## Oyun türleri
+
+| Tasarım şablonu | Kullanım alanı |
 |---|---|
-| Yerleşim, görüş, hareket | spatial |
-| Takvim, üretim zamanı, cooldown, çevrimdışı ilerleme | timing |
-| Envanter, ekipman, ganimet | inventory, entity, loot |
-| Üretim, yemek, teknoloji | recipe, progression |
-| NPC, görev, diyalog | agentBehavior, quest |
-| Hasar, otomatik savaş, yetenek | combat, ability |
-| Maç, tur, sefer, takım sinerjisi | match, team |
-| Kalıcılık, reset, tahliye kaybı | persistence, inventory |
-| PvP, otorite, eşleştirme, kopma | network |
-| Ticaret ve kaynak ekonomisi | market, resource, balance |
+| Koloni yönetimi | Yerleşim, çalışanlar, üretim, kaynak ve bakım |
+| Üretim ve yaşam | Envanter, tarifler, görevler, zaman ve ilerleme |
+| Keşif ve işletme | Keşif, toplama, ticaret ve işletme yönetimi |
+| Otomatik savaş | Takım kurma, yetenekler, tur ve sinerji |
+| Tahliye ve hayatta kalma | Risk, ganimet, envanter ve kayıp |
+| Roguelike macera | Rastlantısal olaylar, kararlar ve karakter gelişimi |
+| Taktiksel çatışma | Hareket, görüş, takım ve çatışma |
 
-Şablonlar başlangıç düğümleri ve örnek akış/geri besleme ilişkileri sağlar. Bunlar taslak tasarım önerileridir; bağlantılar ve parametreler özgün oyun gereksinimine göre düzenlenmelidir. null değer bilinmeyen/kararlaştırılmamış tasarım kararıdır. Oyun türlerinin tüm ayrıntıları modellenmiş veya uygulanmış değildir. Oyun motoru, network runtime, simülasyon, sprite veya varlık ikilileri eklenmez. Dosya referansları kullanılabilir; tek JSON bütün semantik tasarımı taşır.
+Şablonlar başlangıç tasarımlarıdır. Her proje kendi kuralları, değerleri ve bağlantılarıyla özelleştirilir.
 
-TFT/Bullet Echo türlerinde çok oyunculu kurallar, sunucu otoritesi, durum senkronizasyonu, eşleştirme, bağlantı kopması ve güvenlik için uygulama sözleşmesi tanımlanır; EFSS bunları çalıştırmaz.
+## Tasarım ilkeleri
 
-Kabul: her tür şablonu v2 JSON olarak doğrulanır, açılır ve tüm alt grafiklerle export edilebilir. Gerçek oyun üretim yeterliliği için bir özgün dikey dilim tasarlanıp kodlanarak test edilmelidir.
+| İlke | Tasarımda karşılığı |
+|---|---|
+| Oyun mekanikleri | Oyuncunun yapabildiği işlemler ve oyunun kuralları |
+| Sistem dinamikleri | Kuralların birbirini nasıl etkilediği |
+| Oyuncu deneyimi | Hedeflenen duygu, motivasyon ve etkileşim |
+| Oyun teorisi | Karar, strateji, fayda, risk ve bedel |
+| Denge | Kaynaklar, ödüller, zorluk ve ilerleme |
+| Geri besleme | Sonuçların sonraki kararları ve süreçleri etkilemesi |
+
+Bir sistemde yapılan değişiklik, ilişkili diğer sistemlerle birlikte değerlendirilir. Henüz belirlenmemiş değerler taslak olarak bırakılabilir.
+
+## Ürünün sınırları
+
+EFSS.UI bir tasarım editörüdür. Oyun motoru, simülasyon, ağ sunucusu veya yapay zekâ çalıştırma ortamı değildir. Tasarımın yazılım olarak uygulanması ayrı bir geliştirme sürecidir.
+
+[Kullanım kılavuzu](usage.md)
+
+---
+
+Geliştiren: **Ersen Filiz**
+
+<sub>Mekanik referansları: Fallout Shelter, Graveyard Keeper, Dave the Diver, Teamfight Tactics, Escape from Duckov, Capybara Go ve Bullet Echo. Kavramsal yaklaşım: MDA, oyun teorisi ve oyuncu psikolojisi.</sub>
